@@ -1,0 +1,147 @@
+@use '../../../styles/tokens' as *;
+
+:host {
+  display: block;
+}
+
+.footer {
+  padding-top: clamp(3rem, 6vw, 4.5rem);
+  background-color: $neutral-900;
+  color: rgba($white, 0.68);
+}
+
+.footer__main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.4rem;
+  padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+
+  @include from('sm') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.4rem 2rem;
+
+    .footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @include from('lg') {
+    grid-template-columns: 1.7fr repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+
+    .footer__brand {
+      grid-column: auto;
+      padding-right: 1.5rem;
+    }
+  }
+}
+
+/* --------------------------------- Marca ---------------------------------- */
+/* El SVG hereda currentColor: esta clase lo pinta de blanco. */
+.footer__logo {
+  color: $white;
+  --logo-height: 72px;
+}
+
+.footer__about {
+  margin-top: 1.35rem;
+  max-width: 40ch;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: rgba($white, 0.62);
+}
+
+.footer__social {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba($white, 0.14);
+  border-radius: 50%;
+  background-color: rgba($white, 0.06);
+  color: rgba($white, 0.82);
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+
+  svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  &:hover {
+    background-color: $primary;
+    border-color: $primary;
+    color: $white;
+    transform: translateY(-2px);
+  }
+}
+
+/* -------------------------------- Columnas -------------------------------- */
+.footer__col-title {
+  margin-bottom: 1rem;
+  font-family: $font-body;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $white;
+}
+
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer__link {
+  display: inline-block;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgba($white, 0.66);
+  transition: color 0.16s ease;
+
+  &:hover {
+    color: $white;
+  }
+
+  &--small {
+    font-size: 0.8125rem;
+  }
+}
+
+/* ------------------------------ Barra inferior ---------------------------- */
+.footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid rgba($white, 0.1);
+
+  @include from('md') {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+}
+
+.footer__copy {
+  font-size: 0.8125rem;
+  color: rgba($white, 0.5);
+}
+
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+}

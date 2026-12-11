@@ -1,0 +1,139 @@
+<article class="card">
+  <div class="card__media">
+    <img
+      class="card__image"
+      [src]="property.image"
+      [alt]="property.imageAlt"
+      width="900"
+      height="600"
+      loading="lazy"
+      decoding="async"
+      (error)="onImageError($event)"
+    />
+
+    <div class="card__badges">
+      <span class="card__badge" [class.card__badge--rent]="property.operation === 'Arriendo'">
+        {{ property.operation }}
+      </span>
+
+      @if (property.isNew) {
+        <span class="card__badge card__badge--new">Nuevo</span>
+      }
+    </div>
+
+    <button
+      class="card__fav"
+      type="button"
+      [class.card__fav--active]="liked()"
+      [attr.aria-pressed]="liked()"
+      [attr.aria-label]="
+        liked() ? 'Quitar de favoritos: ' + property.title : 'Guardar en favoritos: ' + property.title
+      "
+      (click)="toggleLike()"
+    >
+      <svg class="card__fav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M12 20.2s-7.4-4.6-7.4-9.4A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.4 3c0 4.8-7.4 9.4-7.4 9.4Z"
+          [attr.fill]="liked() ? 'currentColor' : 'none'"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <div class="card__body">
+    <p class="card__location">
+      <svg class="card__location-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M12 21s6.6-5.8 6.6-10.6a6.6 6.6 0 1 0-13.2 0C5.4 15.2 12 21 12 21Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linejoin="round"
+        />
+        <circle cx="12" cy="10.2" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7" />
+      </svg>
+      {{ property.neighborhood }}, {{ property.city }}
+    </p>
+
+    <h3 class="card__title">{{ property.title }}</h3>
+
+    <ul class="card__specs">
+      <li class="card__spec">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M3 18v-4.6h18V18M5 13.4v-3a1.6 1.6 0 0 1 1.6-1.6h3.2a1.6 1.6 0 0 1 1.6 1.6v3M3 18v2.2M21 18v2.2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>{{ property.bedrooms }} hab.</span>
+      </li>
+
+      <li class="card__spec">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M4 12.6h16v2.8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-2.8ZM7.2 12.6V6.8a2 2 0 0 1 4 0M8.2 19.4 7 21M17 19.4 18.2 21"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>{{ property.bathrooms }} baños</span>
+      </li>
+
+      <li class="card__spec">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M4 9V4h5M20 15v5h-5M4 4l5.5 5.5M20 20l-5.5-5.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>{{ property.area }} m²</span>
+      </li>
+
+      <li class="card__spec">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M4 16.2h16M5.6 16.2l1.5-4.4A2 2 0 0 1 9 10.4h6a2 2 0 0 1 1.9 1.4l1.5 4.4M6.5 16.2v2.4M17.5 16.2v2.4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>{{ property.parking }} parq.</span>
+      </li>
+    </ul>
+
+    <div class="card__footer">
+      <p class="card__price">{{ priceLabel }}</p>
+
+      <a class="card__link" href="#propiedades" [attr.aria-label]="'Ver detalle de ' + property.title">
+        Ver detalle
+        <svg class="card__link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M5 12h13M13 6.5 18.5 12 13 17.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    </div>
+  </div>
+</article>

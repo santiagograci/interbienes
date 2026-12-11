@@ -1,0 +1,77 @@
+// =============================================================================
+//  Interbienes · Design tokens
+//  Paleta "Azul Rey" — única fuente de verdad para color, tipografía y ritmo.
+//
+//  Uso en cualquier SCSS del proyecto:
+//    @use '<ruta-relativa>/styles/tokens' as *;
+// =============================================================================
+@use 'sass:map';
+
+/* ------------------------------- Marca ---------------------------------- */
+$primary: #1e40ff; // Azul Rey
+$primary-dark: #1e3a8a;
+$primary-hover: #1836e0;
+$primary-soft: #eef1ff;
+
+/* ------------------------------ Neutros --------------------------------- */
+$neutral-900: #0f172a;
+$neutral-700: #334155;
+$neutral-600: #475569;
+$neutral-300: #cbd5e1;
+$neutral-200: #e2e8f0;
+$neutral-100: #f1f5f9;
+$neutral-50: #f8fafc;
+$white: #ffffff;
+
+/* ---------------------------- Tipografía -------------------------------- */
+$font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+$font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+/* ------------------------------- Radios --------------------------------- */
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 18px;
+$radius-xl: 26px;
+$radius-pill: 999px;
+
+/* ------------------------------ Sombras --------------------------------- */
+$shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.06);
+$shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+$shadow-md: 0 14px 34px -18px rgba(15, 23, 42, 0.28);
+$shadow-lg: 0 34px 70px -30px rgba(15, 23, 42, 0.35);
+$shadow-primary: 0 16px 32px -14px rgba(30, 64, 255, 0.55);
+
+/* ------------------------------- Layout --------------------------------- */
+$container-max: 1180px;
+$header-height: 76px;
+
+/* -------------------- Breakpoints (mobile-first) ------------------------- */
+$breakpoints: (
+  'xs': 480px,
+  'sm': 640px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1280px,
+);
+
+@function bp($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Breakpoint desconocido: `#{$name}`. Usa xs, sm, md, lg o xl.';
+  }
+
+  @return map.get($breakpoints, $name);
+}
+
+/// Aplica estilos a partir del breakpoint indicado (min-width).
+@mixin from($name) {
+  @media (min-width: bp($name)) {
+    @content;
+  }
+}
+
+/// Aplica estilos por debajo del breakpoint indicado (max-width).
+@mixin until($name) {
+  @media (max-width: (bp($name) - 0.02px)) {
+    @content;
+  }
+}

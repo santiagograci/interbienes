@@ -17,6 +17,12 @@ Abre `http://localhost:4200`.
 npm run build   # build de producción en dist/interbienes-demo
 ```
 
+## Previews
+
+![Vista de escritorio](docs/preview-desktop.png)
+
+![Vista móvil](docs/preview-mobile.png)
+
 ## Estructura
 
 ```
@@ -60,7 +66,9 @@ src/
   `from('sm' | 'md' | 'lg')`, definido en `_tokens.scss`.
 - **Logo**: un único SVG con `fill="currentColor"`; el color lo decide el contenedor
   (`.header__logo` azul, `.footer__logo` blanco). `@Input() showSlogan` oculta la
-  píldora y recorta el `viewBox` para que el logo no quede descuadrado.
+  píldora y recorta el `viewBox` para que el logo no quede descuadrado: el footer
+  la muestra (72 px) y el header la oculta, porque a 48 px la píldora sería
+  ilegible.
 - **Imágenes**: `<img>` normales con `loading="lazy"` (la del hero usa
   `fetchpriority="high"` por ser el LCP). Si Unsplash falla, la tarjeta cae a un
   placeholder estable de Picsum mediante `(error)`.

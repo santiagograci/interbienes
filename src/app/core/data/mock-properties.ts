@@ -1,0 +1,106 @@
+import { Property } from '../models/property.model';
+
+/**
+ * Inventario ficticio de la demo.
+ * Precios en pesos colombianos (COP). En "Arriendo" el precio es mensual.
+ */
+export const MOCK_PROPERTIES: readonly Property[] = [
+  {
+    id: 1,
+    title: 'Penthouse con terraza, piscina y vista a los cerros',
+    operation: 'Venta',
+    type: 'Apartamento',
+    city: 'Bogotá',
+    neighborhood: 'Chapinero Alto',
+    price: 1_180_000_000,
+    bedrooms: 3,
+    bathrooms: 3,
+    parking: 2,
+    area: 148,
+    image:
+      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=75',
+    imageAlt: 'Casa moderna con piscina, jardín y grandes ventanales en Bogotá',
+    isNew: true,
+  },
+  {
+    id: 2,
+    title: 'Casa campestre en conjunto cerrado',
+    operation: 'Arriendo',
+    type: 'Casa',
+    city: 'Bogotá',
+    neighborhood: 'Usaquén',
+    price: 9_500_000,
+    bedrooms: 4,
+    bathrooms: 4,
+    parking: 3,
+    area: 240,
+    image:
+      'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=75',
+    imageAlt: 'Casa campestre con techo a dos aguas rodeada de vegetación',
+  },
+  {
+    id: 3,
+    title: 'Apartaestudio amoblado cerca de la zona Rosa',
+    operation: 'Arriendo',
+    type: 'Apartaestudio',
+    city: 'Bogotá',
+    neighborhood: 'Chicó Norte',
+    price: 3_900_000,
+    bedrooms: 1,
+    bathrooms: 1,
+    parking: 1,
+    area: 58,
+    image:
+      'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=900&q=75',
+    imageAlt: 'Sala y comedor de apartaestudio amoblado con luz natural',
+  },
+  {
+    id: 4,
+    title: 'Casa con piscina y terraza privada',
+    operation: 'Venta',
+    type: 'Casa',
+    city: 'Medellín',
+    neighborhood: 'El Poblado',
+    price: 1_450_000_000,
+    bedrooms: 3,
+    bathrooms: 3,
+    parking: 2,
+    area: 176,
+    image:
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=75',
+    imageAlt: 'Casa blanca con piscina y terraza privada en El Poblado',
+    isNew: true,
+  },
+  {
+    id: 5,
+    title: 'Casa familiar con piscina en Laureles',
+    operation: 'Venta',
+    type: 'Casa',
+    city: 'Medellín',
+    neighborhood: 'Laureles',
+    price: 690_000_000,
+    bedrooms: 3,
+    bathrooms: 2,
+    parking: 1,
+    area: 96,
+    image:
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=75',
+    imageAlt: 'Casa familiar con piscina y amplio jardín en Laureles',
+  },
+  {
+    id: 6,
+    title: 'Casa esquinera con patio y estudio',
+    operation: 'Venta',
+    type: 'Casa',
+    city: 'Medellín',
+    neighborhood: 'Envigado',
+    price: 1_290_000_000,
+    bedrooms: 4,
+    bathrooms: 3,
+    parking: 2,
+    area: 210,
+    image:
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=75',
+    imageAlt: 'Interior de casa esquinera con patio y acabados en madera',
+  },
+];

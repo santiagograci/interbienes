@@ -1,0 +1,34 @@
+<section class="properties section" id="propiedades">
+  <div class="container">
+    <header class="properties__head">
+      <div class="properties__intro">
+        <span class="eyebrow">Selección Interbienes</span>
+        <h2 class="properties__title">Inmuebles destacados</h2>
+        <p class="properties__lead">
+          Una muestra de nuestro portafolio en Bogotá y Medellín. Cada inmueble pasa por una
+          revisión de documentos, avalúo y verificación de linderos antes de publicarse.
+        </p>
+      </div>
+
+      <a class="properties__all" href="#propiedades">
+        Ver todos los inmuebles
+        <svg class="properties__all-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M5 12h13M13 6.5 18.5 12 13 17.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    </header>
+
+    <div class="properties__grid">
+      @for (property of properties; track property.id) {
+        <app-property-card [property]="property" />
+      }
+    </div>
+  </div>
+</section>

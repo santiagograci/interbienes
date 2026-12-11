@@ -1,0 +1,57 @@
+<footer class="footer" id="contacto">
+  <div class="footer__main container">
+    <div class="footer__brand">
+      <app-logo class="footer__logo" />
+
+      <p class="footer__about">
+        Compañía inmobiliaria colombiana con más de 20 años acompañando a familias y empresas en la
+        compra, venta y arriendo de inmuebles. Registro inmobiliario activo y acompañamiento legal
+        en cada operación.
+      </p>
+
+      <ul class="footer__social">
+        @for (social of socials; track social.id) {
+          <li>
+            <a
+              class="footer__social-link"
+              [href]="social.href"
+              [attr.aria-label]="social.label"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path [attr.d]="social.path" fill="currentColor" />
+              </svg>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    @for (column of columns; track column.title) {
+      <nav class="footer__col" [attr.aria-label]="column.title">
+        <h2 class="footer__col-title">{{ column.title }}</h2>
+
+        <ul class="footer__links">
+          @for (link of column.links; track link.label) {
+            <li>
+              <a class="footer__link" [href]="link.href">{{ link.label }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+    }
+  </div>
+
+  <div class="footer__bottom container">
+    <p class="footer__copy">© {{ year }} Interbienes S.A.S. Todos los derechos reservados.</p>
+
+    <ul class="footer__legal">
+      @for (item of legal; track item.label) {
+        <li>
+          <a class="footer__link footer__link--small" [href]="item.href">{{ item.label }}</a>
+        </li>
+      }
+    </ul>
+  </div>
+</footer>

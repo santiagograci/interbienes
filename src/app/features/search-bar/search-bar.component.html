@@ -1,0 +1,84 @@
+<div class="search">
+  <div class="search__tabs" role="tablist" aria-label="Tipo de operación">
+    @for (tab of tabs; track tab) {
+      <button
+        class="search__tab"
+        type="button"
+        role="tab"
+        [id]="'tab-' + tab"
+        [class.search__tab--active]="activeTab() === tab"
+        [attr.aria-selected]="activeTab() === tab"
+        (click)="selectTab(tab)"
+      >
+        {{ tab }}
+      </button>
+    }
+  </div>
+
+  <form class="search__form" (submit)="onSubmit($event)" novalidate>
+    <div class="search__field">
+      <label class="search__label" for="sb-ubicacion">Ubicación</label>
+      <div class="search__control">
+        <select id="sb-ubicacion" class="search__select" (change)="onLocationChange($event)">
+          <option value="" [selected]="location() === ''">Todas las ciudades</option>
+          @for (city of locations; track city) {
+            <option [value]="city" [selected]="location() === city">{{ city }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="search__field">
+      <label class="search__label" for="sb-tipo">Tipo de inmueble</label>
+      <div class="search__control">
+        <select id="sb-tipo" class="search__select" (change)="onTypeChange($event)">
+          <option value="" [selected]="type() === ''">Todos los tipos</option>
+          @for (propertyType of propertyTypes; track propertyType) {
+            <option [value]="propertyType" [selected]="type() === propertyType">
+              {{ propertyType }}
+            </option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="search__field">
+      <label class="search__label" for="sb-precio">Rango de precio</label>
+      <div class="search__control">
+        <select id="sb-precio" class="search__select" (change)="onPriceChange($event)">
+          <option value="" [selected]="price() === ''">Cualquier precio</option>
+          @for (option of priceOptions(); track option) {
+            <option [value]="option" [selected]="price() === option">{{ option }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <button class="btn btn--primary search__submit" type="submit">
+      <svg class="search__submit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle
+          cx="11"
+          cy="11"
+          r="6.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <path
+          d="m16 16 4.5 4.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+      Buscar
+    </button>
+  </form>
+
+  @if (lastSearch(); as summary) {
+    <p class="search__status" role="status">
+      Buscando: <strong>{{ summary }}</strong>
+    </p>
+  }
+</div>

@@ -1,0 +1,46 @@
+@use '../../../styles/tokens' as *;
+
+/*
+  El color NO se fija aquí: el SVG usa `fill="currentColor"`, así que hereda el
+  color del contenedor. El header lo pinta de azul y el footer de blanco.
+*/
+:host {
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo__svg {
+  height: var(--logo-height, 42px);
+  width: auto;
+  overflow: visible;
+}
+
+.logo__mark {
+  transition: fill 0.2s ease;
+}
+
+.logo__wordmark {
+  font-family: $font-display;
+  font-size: 33px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.logo__tagline {
+  font-family: $font-body;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 3.2px;
+  opacity: 0.72;
+}
+
+.logo__slogan text {
+  font-family: $font-body;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.15px;
+}
+
+.logo__slogan--hidden {
+  display: none;
+}

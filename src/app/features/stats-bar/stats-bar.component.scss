@@ -1,0 +1,73 @@
+@use '../../../styles/tokens' as *;
+
+:host {
+  display: block;
+}
+
+.stats {
+  padding-block: clamp(2.25rem, 5vw, 3.25rem);
+  background-color: $neutral-100;
+  border-block: 1px solid $neutral-200;
+}
+
+.stats__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.25rem;
+
+  @include from('md') {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+}
+
+.stats__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+
+  @include from('md') {
+    padding-inline: 1.25rem;
+
+    &:not(:first-child) {
+      border-left: 1px solid $neutral-300;
+    }
+  }
+}
+
+.stats__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 0.35rem;
+  border-radius: 14px;
+  background-color: $white;
+  color: $primary;
+  box-shadow: $shadow-xs;
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.stats__value {
+  font-family: $font-display;
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: $neutral-900;
+}
+
+.stats__label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: $neutral-600;
+  max-width: 18ch;
+}

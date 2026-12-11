@@ -1,0 +1,51 @@
+<section class="hero" id="inicio">
+  <div class="hero__media" aria-hidden="true">
+    <img
+      class="hero__image"
+      src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80"
+      alt=""
+      width="1920"
+      height="1280"
+      fetchpriority="high"
+    />
+  </div>
+
+  <div class="hero__overlay" aria-hidden="true"></div>
+
+  <div class="hero__content container">
+    <p class="hero__eyebrow">
+      <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+      Más de 20 años encontrando hogares
+    </p>
+
+    <h1 class="hero__title">
+      Encuentra el inmueble que
+      <span class="hero__title-accent">estás buscando</span>
+    </h1>
+
+    <p class="hero__subtitle">
+      Apartamentos, casas y oficinas en venta y arriendo en Bogotá, Medellín y las principales
+      ciudades de Colombia. Acompañamiento de principio a fin.
+    </p>
+
+    <app-search-bar class="hero__search" />
+
+    <ul class="hero__highlights">
+      @for (item of highlights; track item) {
+        <li class="hero__highlight">
+          <svg class="hero__highlight-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              d="m5 13 4 4L19 7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          {{ item }}
+        </li>
+      }
+    </ul>
+  </div>
+</section>

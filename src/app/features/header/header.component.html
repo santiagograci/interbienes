@@ -1,0 +1,47 @@
+<header class="header" [class.header--scrolled]="scrolled()">
+  <div class="header__inner container">
+    <a
+      class="header__brand"
+      href="#inicio"
+      aria-label="Interbienes — ir al inicio"
+      (click)="closeMenu()"
+    >
+      <app-logo class="header__logo" [showSlogan]="false" />
+    </a>
+
+    <nav
+      id="menu-principal"
+      class="header__nav"
+      [class.header__nav--open]="menuOpen()"
+      aria-label="Navegación principal"
+    >
+      @for (link of navLinks; track link.id) {
+        <a class="header__link" [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
+      }
+
+      <a class="btn btn--primary header__cta header__cta--mobile" href="#consignar" (click)="closeMenu()">
+        Publicar inmueble
+      </a>
+    </nav>
+
+    <div class="header__actions">
+      <a class="btn btn--primary header__cta header__cta--desktop" href="#consignar">
+        Publicar inmueble
+      </a>
+
+      <button
+        class="header__burger"
+        type="button"
+        [class.header__burger--open]="menuOpen()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="menu-principal"
+        [attr.aria-label]="menuOpen() ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'"
+        (click)="toggleMenu()"
+      >
+        <span class="header__burger-line"></span>
+        <span class="header__burger-line"></span>
+        <span class="header__burger-line"></span>
+      </button>
+    </div>
+  </div>
+</header>

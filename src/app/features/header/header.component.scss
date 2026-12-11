@@ -1,0 +1,196 @@
+@use '../../../styles/tokens' as *;
+
+/*
+  El `position: sticky` vive en el host y no en `.header`: si estuviera en
+  `.header`, quedaría pegado dentro de una caja de su propia altura y no
+  acompañaría el scroll de la página.
+*/
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: block;
+}
+
+/* -------------------------------- Barra ---------------------------------- */
+.header {
+  position: relative;
+  background-color: rgba($white, 0.98);
+  border-bottom: 1px solid transparent;
+  transition:
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+
+  &--scrolled {
+    background-color: rgba($white, 0.92);
+    border-bottom-color: $neutral-200;
+    box-shadow: $shadow-sm;
+    backdrop-filter: saturate(180%) blur(14px);
+  }
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: $header-height;
+}
+
+.header__brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* El logo usa currentColor: este contenedor decide que sea azul. */
+.header__logo {
+  color: $primary;
+  --logo-height: 44px;
+
+  @include from('lg') {
+    --logo-height: 48px;
+  }
+}
+
+/* ------------------------------ Navegación -------------------------------- */
+.header__nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 1rem clamp(1.25rem, 4vw, 2.5rem) 1.5rem;
+  background-color: $white;
+  border-bottom: 1px solid $neutral-200;
+  box-shadow: $shadow-md;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease,
+    visibility 0.22s;
+
+  &--open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  @include from('lg') {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+    padding: 0;
+    background-color: transparent;
+    border-bottom: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+.header__link {
+  padding: 0.7rem 0.85rem;
+  border-radius: $radius-sm;
+  color: $neutral-700;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease;
+
+  &:hover {
+    color: $primary;
+    background-color: $neutral-100;
+  }
+}
+
+/* -------------------------------- Acciones -------------------------------- */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: auto;
+
+  @include from('lg') {
+    margin-left: 0;
+  }
+}
+
+.header__cta {
+  padding: 0.75rem 1.3rem;
+  font-size: 0.875rem;
+
+  &--desktop {
+    display: none;
+
+    @include from('lg') {
+      display: inline-flex;
+    }
+  }
+
+  &--mobile {
+    margin-top: 0.75rem;
+    width: 100%;
+
+    @include from('lg') {
+      display: none;
+    }
+  }
+}
+
+/* --------------------------------- Burger --------------------------------- */
+.header__burger {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 11px;
+  border: 1px solid $neutral-200;
+  border-radius: $radius-md;
+  background-color: $white;
+  transition: border-color 0.18s ease;
+
+  &:hover {
+    border-color: $neutral-300;
+  }
+
+  @include from('lg') {
+    display: none;
+  }
+}
+
+.header__burger-line {
+  display: block;
+  height: 2px;
+  width: 100%;
+  border-radius: 2px;
+  background-color: $neutral-900;
+  transition:
+    transform 0.22s ease,
+    opacity 0.18s ease;
+}
+
+.header__burger--open {
+  .header__burger-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .header__burger-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .header__burger-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
