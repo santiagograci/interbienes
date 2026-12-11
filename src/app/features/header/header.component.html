@@ -2,11 +2,14 @@
   <div class="header__inner container">
     <a
       class="header__brand"
-      href="#inicio"
+      [routerLink]="['/']"
       aria-label="Interbienes — ir al inicio"
       (click)="closeMenu()"
     >
-      <app-logo class="header__logo" [showSlogan]="false" />
+      <!-- Placa blanca: el logo tiene fondo claro y así funciona en ambos temas -->
+      <span class="header__logo-plate">
+        <app-logo class="header__logo" />
+      </span>
     </a>
 
     <nav
@@ -16,18 +19,33 @@
       aria-label="Navegación principal"
     >
       @for (link of navLinks; track link.id) {
-        <a class="header__link" [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
+        <a
+          class="header__link"
+          [routerLink]="link.path"
+          routerLinkActive="header__link--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          ariaCurrentWhenActive="page"
+          (click)="closeMenu()"
+        >
+          {{ link.label }}
+        </a>
       }
 
-      <a class="btn btn--primary header__cta header__cta--mobile" href="#consignar" (click)="closeMenu()">
-        Publicar inmueble
+      <a
+        class="btn btn--primary header__cta header__cta--mobile"
+        [routerLink]="['/consignar']"
+        (click)="closeMenu()"
+      >
+        Publica tu inmueble
       </a>
     </nav>
 
     <div class="header__actions">
-      <a class="btn btn--primary header__cta header__cta--desktop" href="#consignar">
-        Publicar inmueble
+      <a class="btn btn--primary header__cta header__cta--desktop" [routerLink]="['/consignar']">
+        Publica tu inmueble
       </a>
+
+      <app-theme-toggle />
 
       <button
         class="header__burger"

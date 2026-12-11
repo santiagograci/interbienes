@@ -1,0 +1,36 @@
+@use '../../../styles/tokens' as *;
+
+:host {
+  display: block;
+}
+
+.page-header {
+  position: relative;
+  padding-block: clamp(2.5rem, 6vw, 4.25rem) clamp(2rem, 4vw, 2.75rem);
+  background:
+    radial-gradient(90% 120% at 50% -10%, rgba(30, 64, 255, 0.1) 0%, rgba(30, 64, 255, 0) 60%),
+    linear-gradient(180deg, $neutral-100 0%, $neutral-50 100%);
+  border-bottom: 1px solid $neutral-200;
+}
+
+.page-header__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.page-header__title {
+  margin-top: 0.75rem;
+  max-width: 24ch;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.08;
+}
+
+.page-header__lead {
+  margin-top: 0.95rem;
+  max-width: 62ch;
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+  line-height: 1.65;
+  color: $neutral-600;
+}

@@ -75,3 +75,18 @@ $breakpoints: (
     @content;
   }
 }
+
+
+/* ------------------------------ Estados ---------------------------------- */
+$danger: #dc2626;
+$danger-soft: #fef2f2;
+/* --------------------------- Paleta modo oscuro --------------------------- */
+/* Se expone como variables CSS en styles.scss y se activa con .dark-theme  */
+$dark-bg: #0b1120;
+$dark-surface: #1e293b;
+$dark-surface-muted: #111c33;
+$dark-surface-sunken: #16213a;
+$dark-border: rgba(255, 255, 255, 0.1);
+$dark-text: #f8fafc;
+$dark-text-muted: #94a3b8;
+$dark-accent: #8fa2ff;

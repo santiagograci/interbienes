@@ -1,28 +1,27 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, signal } from '@angular/core';
 
 /**
- * Logo de Interbienes dibujado con geometría SVG pura.
+ * Logo oficial de Interbienes.
  *
- * El color lo hereda del contenedor mediante `currentColor`:
- * azul en el header (`.header__logo { color: $primary }`)
- * y blanco en el footer (`.footer__logo { color: $white }`).
+ * El PNG de wasi.co trae un fondo circular blanco (sin transparencia), así que
+ * en el footer se monta sobre una placa clara en lugar de invertirlo con
+ * `filter: brightness(0) invert(1)`, que lo convertiría en un disco blanco liso.
  */
 @Component({
   selector: 'app-logo',
   standalone: true,
+  imports: [],
   templateUrl: './logo.component.html',
   styleUrl: './logo.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LogoComponent {
-  /** Oculta la píldora con el eslogan "¡Lo hacemos por ti!". */
-  @Input() showSlogan = true;
+  @Input() alt = 'Interbienes, compañía inmobiliaria';
 
-  /**
-   * La píldora ocupa la parte baja del dibujo, así que el `viewBox`
-   * se recorta cuando se oculta para que el logo no quede descuadrado.
-   */
-  get viewBox(): string {
-    return this.showSlogan ? '0 0 348 108' : '0 0 348 76';
+  /** Si el CDN falla se muestra un logotipo tipográfico de respaldo. */
+  readonly failed = signal(false);
+
+  onError(): void {
+    this.failed.set(true);
   }
 }

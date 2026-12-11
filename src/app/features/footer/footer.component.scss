@@ -6,6 +6,8 @@
 
 .footer {
   padding-top: clamp(3rem, 6vw, 4.5rem);
+  /* Reserva espacio para el botón flotante de WhatsApp */
+  padding-bottom: clamp(5rem, 8vw, 6.5rem);
   background-color: $neutral-900;
   color: rgba($white, 0.68);
 }
@@ -26,7 +28,7 @@
   }
 
   @include from('lg') {
-    grid-template-columns: 1.7fr repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
     gap: 2rem;
 
     .footer__brand {
@@ -37,10 +39,19 @@
 }
 
 /* --------------------------------- Marca ---------------------------------- */
-/* El SVG hereda currentColor: esta clase lo pinta de blanco. */
+/* El logo oficial es un PNG con círculo blanco: sobre el footer oscuro se
+   apoya en una placa blanca para conservar los colores de marca. */
+.footer__logo-plate {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background-color: $white;
+  box-shadow: $shadow-sm;
+}
+
 .footer__logo {
-  color: $white;
-  --logo-height: 72px;
+  --logo-height: 60px;
 }
 
 .footer__about {
@@ -109,6 +120,7 @@
   line-height: 1.45;
   color: rgba($white, 0.66);
   transition: color 0.16s ease;
+  overflow-wrap: anywhere;
 
   &:hover {
     color: $white;
@@ -144,4 +156,23 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.4rem;
+}
+
+/* Aviso de privacidad sutil */
+.footer__privacy {
+  padding-top: 1rem;
+  border-top: 1px solid rgba($white, 0.06);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: rgba($white, 0.38);
+}
+
+.footer__privacy-link {
+  color: rgba($white, 0.52);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover {
+    color: $white;
+  }
 }

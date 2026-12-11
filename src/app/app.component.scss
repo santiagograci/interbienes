@@ -4,6 +4,8 @@
   display: block;
 }
 
+/* El header y el footer viven aquí: solo el contenido central cambia de ruta. */
 main {
   display: block;
+  min-height: 60vh;
 }

@@ -15,7 +15,7 @@
   <div class="hero__content container">
     <p class="hero__eyebrow">
       <span class="hero__eyebrow-dot" aria-hidden="true"></span>
-      Más de 20 años encontrando hogares
+      Más de 20 años en el Valle de Aburrá
     </p>
 
     <h1 class="hero__title">
@@ -24,11 +24,25 @@
     </h1>
 
     <p class="hero__subtitle">
-      Apartamentos, casas y oficinas en venta y arriendo en Bogotá, Medellín y las principales
-      ciudades de Colombia. Acompañamiento de principio a fin.
+      Casas, apartamentos y oficinas en venta y arriendo en Envigado, El Poblado, Laureles y
+      Sabaneta. Acompañamiento de principio a fin.
     </p>
 
-    <app-search-bar class="hero__search" />
+    <app-search-bar class="hero__search" (search)="onSearch($event)" />
+
+    <ul class="hero__quick" aria-label="Búsquedas frecuentes">
+      @for (link of quickLinks; track link.label) {
+        <li>
+          <a
+            class="hero__quick-pill"
+            [routerLink]="[link.path]"
+            [queryParams]="{ municipio: link.location, tipo: link.type || null }"
+          >
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
 
     <ul class="hero__highlights">
       @for (item of highlights; track item) {

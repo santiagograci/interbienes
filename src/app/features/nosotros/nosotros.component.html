@@ -1,0 +1,77 @@
+<app-page-header
+  eyebrow="Quiénes somos"
+  title="Veinte años acompañando decisiones de patrimonio"
+  lead="Interbienes es una compañía inmobiliaria antioqueña con sede en Envigado y operación en todo el Valle de Aburrá. Asesoramos compra, venta y arriendo de inmuebles con un equipo legal propio."
+/>
+
+<section class="nosotros section">
+  <div class="container nosotros__intro">
+    <div class="nosotros__text">
+      <h2 class="nosotros__subtitle">Somos antioqueños, y ese es nuestro estándar</h2>
+
+      <p class="nosotros__paragraph">
+        Nacimos en Envigado en 2004 como una oficina de barrio que conocía cada cuadra del sur del
+        Valle de Aburrá. Con los años entendimos que el negocio inmobiliario no se sostiene en la
+        publicidad sino en la confianza: un cliente que compra bien vuelve, y uno que arrienda con
+        reglas claras también.
+      </p>
+
+      <p class="nosotros__paragraph">
+        Por eso construimos un equipo de asesores con licencia inmobiliaria activa, un área jurídica
+        que revisa títulos y contratos, y un proceso de avalúo que fija precios con evidencia del
+        mercado y no con promesas. Esa forma de trabajar nos ha permitido acompañar a más de 8.000
+        familias en Envigado, Sabaneta, Itagüí, Bello y Medellín.
+      </p>
+    </div>
+
+    <aside class="nosotros__aside">
+      <dl class="nosotros__facts">
+        <div class="nosotros__fact">
+          <dt class="nosotros__fact-label">Sede principal</dt>
+          <dd class="nosotros__fact-value">Carrera 43 A #27 A Sur 86</dd>
+        </div>
+        <div class="nosotros__fact">
+          <dt class="nosotros__fact-label">Oficina</dt>
+          <dd class="nosotros__fact-value">C. E. La Casona, Of. 302-4 · Envigado</dd>
+        </div>
+        <div class="nosotros__fact">
+          <dt class="nosotros__fact-label">Cobertura</dt>
+          <dd class="nosotros__fact-value">Envigado, Sabaneta, Itagüí, Bello y Medellín</dd>
+        </div>
+        <div class="nosotros__fact">
+          <dt class="nosotros__fact-label">Registro</dt>
+          <dd class="nosotros__fact-value">Inmobiliaria con matrícula activa</dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+
+  <div class="container nosotros__block">
+    <h2 class="nosotros__block-title">Nuestra historia</h2>
+
+    <ol class="nosotros__timeline">
+      @for (hito of hitos; track hito.year) {
+        <li class="nosotros__step">
+          <span class="nosotros__step-year">{{ hito.year }}</span>
+          <h3 class="nosotros__step-title">{{ hito.title }}</h3>
+          <p class="nosotros__step-text">{{ hito.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+
+  <div class="container nosotros__block">
+    <h2 class="nosotros__block-title">Lo que nos define</h2>
+
+    <ul class="nosotros__values">
+      @for (valor of valores; track valor.title) {
+        <li class="nosotros__value">
+          <h3 class="nosotros__value-title">{{ valor.title }}</h3>
+          <p class="nosotros__value-text">{{ valor.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<app-stats-bar />

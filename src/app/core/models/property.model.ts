@@ -1,18 +1,21 @@
-export type Operation = 'Venta' | 'Arriendo';
+export type Operation = 'Venta' | 'Arriendo' | 'Comercial';
 
 export type PropertyType = 'Apartamento' | 'Casa' | 'Apartaestudio' | 'Oficina' | 'Local';
 
-export type City = 'Bogotá' | 'Medellín';
+/** Municipios y zonas donde hay inventario. */
+export type City = 'Envigado' | 'Sabaneta' | 'Itagüí' | 'Bello' | 'Medellín' | 'Llanogrande';
 
 /** Inmueble del inventario de la demo. */
 export interface Property {
   readonly id: number;
+  /** Código comercial que se muestra en la tarjeta (INT-001 … INT-050). */
+  readonly code: string;
   readonly title: string;
   readonly operation: Operation;
   readonly type: PropertyType;
   readonly city: City;
   readonly neighborhood: string;
-  /** Valor mensual en COP cuando la operación es "Arriendo". */
+  /** Valor en COP. En "Arriendo" el precio es mensual. */
   readonly price: number;
   readonly bedrooms: number;
   readonly bathrooms: number;
@@ -22,4 +25,6 @@ export interface Property {
   readonly image: string;
   readonly imageAlt: string;
   readonly isNew?: boolean;
+  /** Solo los destacados se muestran en la portada. */
+  readonly isFeatured?: boolean;
 }

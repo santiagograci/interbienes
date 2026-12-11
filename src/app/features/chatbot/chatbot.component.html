@@ -1,0 +1,195 @@
+<div class="chat">
+  @if (open()) {
+    <section class="chat__panel" role="dialog" aria-label="Asistente virtual de Interbienes">
+      <header class="chat__header">
+        <span class="chat__avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <rect
+              x="4"
+              y="7"
+              width="16"
+              height="12"
+              rx="3"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            />
+            <path d="M12 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="9.5" cy="13" r="1.2" fill="currentColor" />
+            <circle cx="14.5" cy="13" r="1.2" fill="currentColor" />
+          </svg>
+        </span>
+
+        <div class="chat__heading">
+          <p class="chat__name">Asistente Interbienes</p>
+          <p class="chat__status">En línea</p>
+        </div>
+
+        <button class="chat__close" type="button" aria-label="Cerrar chat" (click)="close()">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              d="M6 6l12 12M18 6 6 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </header>
+
+      <div class="chat__messages" #scroller>
+        @for (message of messages(); track message.id) {
+          <div class="chat__row" [class.chat__row--user]="message.from === 'user'">
+            @if (message.from === 'bot') {
+              <span class="chat__avatar chat__avatar--small" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <rect
+                    x="4"
+                    y="7"
+                    width="16"
+                    height="12"
+                    rx="3"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  />
+                  <circle cx="9.5" cy="13" r="1.2" fill="currentColor" />
+                  <circle cx="14.5" cy="13" r="1.2" fill="currentColor" />
+                </svg>
+              </span>
+            }
+
+            <div class="chat__bubble" [class.chat__bubble--user]="message.from === 'user'">
+              @if (message.text) {
+                <p class="chat__text">{{ message.text }}</p>
+              }
+
+              @if (message.property; as property) {
+                <a
+                  class="chat__card"
+                  [routerLink]="['/propiedad', property.id]"
+                  (click)="close()"
+                >
+                  <img
+                    class="chat__card-image"
+                    [src]="property.image"
+                    [alt]="property.imageAlt"
+                    width="80"
+                    height="64"
+                    loading="lazy"
+                  />
+
+                  <span class="chat__card-body">
+                    <span class="chat__card-title">{{ property.title }}</span>
+                    <span class="chat__card-code">{{ property.code }} · {{ property.neighborhood }}</span>
+                  </span>
+
+                  <svg class="chat__card-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path
+                      d="M5 12h13M13 6.5 18.5 12 13 17.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              }
+            </div>
+          </div>
+        }
+
+        @if (typing()) {
+          <div class="chat__row">
+            <span class="chat__avatar chat__avatar--small" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <rect
+                  x="4"
+                  y="7"
+                  width="16"
+                  height="12"
+                  rx="3"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+                <circle cx="9.5" cy="13" r="1.2" fill="currentColor" />
+                <circle cx="14.5" cy="13" r="1.2" fill="currentColor" />
+              </svg>
+            </span>
+
+            <div class="chat__bubble chat__bubble--typing">
+              <span class="chat__dot"></span>
+              <span class="chat__dot"></span>
+              <span class="chat__dot"></span>
+            </div>
+          </div>
+        }
+      </div>
+
+      @if (!typing() && options().length > 0) {
+        <div class="chat__options">
+          @for (option of options(); track option) {
+            <button class="chat__option" type="button" (click)="choose(option)">
+              {{ option }}
+            </button>
+          }
+        </div>
+      }
+
+      <footer class="chat__footer">
+        <span class="chat__footer-text">¿Prefieres hablar con un asesor?</span>
+
+        <a class="chat__wa" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              fill="currentColor"
+              fill-rule="evenodd"
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.347.52-.52.174-.174.232-.298.347-.497.116-.199.058-.372-.03-.52-.086-.148-.66-1.59-.904-2.177-.238-.573-.48-.494-.66-.503-.17-.008-.365-.01-.56-.01-.194 0-.51.073-.777.372-.267.298-1.02.995-1.02 2.426 0 1.43 1.043 2.813 1.189 3.008.145.196 2.05 3.13 4.965 4.39.694.3 1.235.478 1.657.612.696.221 1.33.19 1.83.115.558-.083 1.719-.703 1.962-1.382.242-.68.242-1.262.17-1.383-.073-.12-.27-.194-.567-.343zm2.948-10.933A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.366-8.452z"
+            />
+          </svg>
+          WhatsApp
+        </a>
+      </footer>
+    </section>
+  }
+
+  <button
+    class="chat__fab"
+    type="button"
+    [class.chat__fab--open]="open()"
+    [attr.aria-expanded]="open()"
+    [attr.aria-label]="open() ? 'Cerrar el asistente virtual' : 'Abrir el asistente virtual'"
+    (click)="toggle()"
+  >
+    @if (open()) {
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M6 6l12 12M18 6 6 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+      </svg>
+    } @else {
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.9 8.9 0 0 1-3.8-.8L3 21l1.9-5.5a8.3 8.3 0 0 1-1.4-4.6A8.4 8.4 0 0 1 12 2.5a8.4 8.4 0 0 1 9 9z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <circle cx="8.6" cy="11.5" r="1.1" fill="currentColor" />
+        <circle cx="12" cy="11.5" r="1.1" fill="currentColor" />
+        <circle cx="15.4" cy="11.5" r="1.1" fill="currentColor" />
+      </svg>
+
+      <span class="chat__badge" aria-hidden="true"></span>
+    }
+  </button>
+</div>

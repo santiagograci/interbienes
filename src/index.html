@@ -2,13 +2,13 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <title>Interbienes · Compañía Inmobiliaria</title>
+    <title>Interbienes · Compañía Inmobiliaria en Envigado</title>
     <base href="/" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Interbienes, compañía inmobiliaria con más de 20 años de experiencia. Encuentra apartamentos, casas y oficinas en venta y arriendo en Bogotá, Medellín y las principales ciudades de Colombia."
+      content="Interbienes, compañía inmobiliaria en Envigado con más de 20 años de experiencia. Casas, apartamentos y oficinas en venta y arriendo en Envigado, El Poblado, Laureles, Sabaneta y el Valle de Aburrá."
     />
     <meta name="theme-color" content="#1E40FF" />
     <meta name="color-scheme" content="light" />
@@ -17,10 +17,27 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.wasi.co" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      /* Aplica el tema guardado antes del primer paint para evitar el destello */
+      (function () {
+        try {
+          var saved = localStorage.getItem('interbienes-theme');
+          var dark = saved
+            ? saved === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) {
+            document.documentElement.classList.add('dark-theme');
+          }
+        } catch (e) {
+          /* almacenamiento no disponible */
+        }
+      })();
+    </script>
   </head>
   <body>
     <app-root></app-root>

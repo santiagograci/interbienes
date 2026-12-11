@@ -1,0 +1,158 @@
+<app-page-header
+  eyebrow="Consignación"
+  title="Vende o arrienda tu inmueble con los expertos"
+  lead="Déjanos tus datos y un asesor de Interbienes se encarga del avalúo, la promoción y la negociación. Sin costo de publicación y sin exclusividad forzada."
+/>
+
+<section class="consignar">
+  <div class="container consignar__grid">
+    <div class="consignar__intro">
+      <h2 class="consignar__subtitle">Tú eliges la oferta, nosotros hacemos el trabajo</h2>
+
+      <p class="consignar__text">
+        Publicamos tu inmueble con fotografía profesional, visitamos a los interesados y filtramos a
+        los compradores o arrendatarios que realmente tienen capacidad de pago. Cuando llega una
+        oferta, te acompañamos en la negociación y en la firma de la promesa.
+      </p>
+
+      <ul class="consignar__benefits">
+        @for (benefit of beneficios; track benefit) {
+          <li class="consignar__benefit">
+            <span class="consignar__benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path
+                  d="m5 12.5 4.2 4.2L19 7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            {{ benefit }}
+          </li>
+        }
+      </ul>
+
+      <div class="consignar__promise">
+        <p class="consignar__promise-value">24 h</p>
+        <p class="consignar__promise-text">
+          Es el tiempo promedio en el que un asesor te contacta después de enviar el formulario.
+        </p>
+      </div>
+    </div>
+
+    <div class="consignar__card">
+      @if (enviado()) {
+        <div class="consignar__success" role="status">
+          <span class="consignar__success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path
+                d="m5 12.5 4.2 4.2L19 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+
+          <h2 class="consignar__success-title">¡Recibimos tu solicitud!</h2>
+          <p class="consignar__success-text">
+            Un asesor de Interbienes te contactará en menos de 24 horas hábiles para agendar el
+            avalúo de tu inmueble.
+          </p>
+
+          <button class="btn btn--primary consignar__success-button" type="button" (click)="registrarOtro()">
+            Consignar otro inmueble
+          </button>
+        </div>
+      } @else {
+        <h2 class="consignar__card-title">Cuéntanos de tu inmueble</h2>
+        <p class="consignar__card-hint">Todos los campos son obligatorios.</p>
+
+        <form class="consignar__form form-grid" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="cs-nombre">Nombre completo</label>
+            <input
+              class="form-control"
+              id="cs-nombre"
+              type="text"
+              formControlName="nombre"
+              autocomplete="name"
+              placeholder="Ana María Restrepo"
+            />
+            @if (errorFor('nombre'); as message) {
+              <p class="form-error">{{ message }}</p>
+            }
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="cs-telefono">Teléfono</label>
+            <input
+              class="form-control"
+              id="cs-telefono"
+              type="tel"
+              formControlName="telefono"
+              autocomplete="tel"
+              placeholder="+57 300 123 4567"
+            />
+            @if (errorFor('telefono'); as message) {
+              <p class="form-error">{{ message }}</p>
+            }
+          </div>
+
+          <div class="form-field form-field--full">
+            <label class="form-label" for="cs-email">Correo electrónico</label>
+            <input
+              class="form-control"
+              id="cs-email"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              placeholder="nombre@correo.com"
+            />
+            @if (errorFor('email'); as message) {
+              <p class="form-error">{{ message }}</p>
+            }
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="cs-tipo">Tipo de inmueble</label>
+            <select class="form-control" id="cs-tipo" formControlName="tipoInmueble">
+              <option value="" disabled>Selecciona una opción</option>
+              @for (tipo of tiposInmueble; track tipo) {
+                <option [value]="tipo">{{ tipo }}</option>
+              }
+            </select>
+            @if (errorFor('tipoInmueble'); as message) {
+              <p class="form-error">{{ message }}</p>
+            }
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="cs-ciudad">Ciudad</label>
+            <select class="form-control" id="cs-ciudad" formControlName="ciudad">
+              <option value="" disabled>Selecciona una ciudad</option>
+              @for (ciudad of ciudades; track ciudad) {
+                <option [value]="ciudad">{{ ciudad }}</option>
+              }
+            </select>
+            @if (errorFor('ciudad'); as message) {
+              <p class="form-error">{{ message }}</p>
+            }
+          </div>
+
+          <div class="form-field form-field--full">
+            <button class="btn btn--primary consignar__submit" type="submit">Consignar ahora</button>
+            <p class="consignar__legal">
+              Al enviar aceptas la política de tratamiento de datos de Interbienes.
+            </p>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+</section>

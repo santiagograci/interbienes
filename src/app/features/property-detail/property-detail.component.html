@@ -1,0 +1,166 @@
+<section class="detail">
+  <div class="container">
+    <a class="detail__back" [routerLink]="[listRoute]">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M19 12H5M12 19l-7-7 7-7"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      Volver al listado
+    </a>
+
+    @if (property; as p) {
+      <div class="detail__grid">
+        <div class="detail__media">
+          <figure class="detail__figure">
+            <img
+              class="detail__image"
+              [src]="activeImage()"
+              [alt]="p.imageAlt"
+              width="800"
+              height="600"
+            />
+
+            <span class="detail__badge" [class.detail__badge--rent]="p.operation === 'Arriendo'">
+              {{ p.operation }}
+            </span>
+          </figure>
+
+          <ul class="detail__thumbs">
+            @for (image of gallery; track image; let index = $index) {
+              <li>
+                <button
+                  class="detail__thumb"
+                  type="button"
+                  [class.detail__thumb--active]="image === activeImage()"
+                  [attr.aria-label]="'Ver foto ' + (index + 1)"
+                  (click)="selectImage(image)"
+                >
+                  <img [src]="image" alt="" width="180" height="120" loading="lazy" />
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+
+        <aside class="detail__aside">
+          <p class="detail__location">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M12 21s6.6-5.8 6.6-10.6a6.6 6.6 0 1 0-13.2 0C5.4 15.2 12 21 12 21Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+              />
+              <circle cx="12" cy="10.2" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+            {{ p.neighborhood }}, {{ p.city }}
+          </p>
+
+          <h1 class="detail__title">{{ p.title }}</h1>
+
+          <p class="detail__code">Código: {{ p.code }}</p>
+
+          <p class="detail__price">{{ priceLabel }}</p>
+
+          <ul class="detail__specs">
+            @if (p.type !== 'Oficina' && p.type !== 'Local') {
+              <li class="detail__spec">
+                <span class="detail__spec-label">Habitaciones</span>
+                <span class="detail__spec-value">{{ p.bedrooms }}</span>
+              </li>
+            }
+            <li class="detail__spec">
+              <span class="detail__spec-label">Baños</span>
+              <span class="detail__spec-value">{{ p.bathrooms }}</span>
+            </li>
+            <li class="detail__spec">
+              <span class="detail__spec-label">Área</span>
+              <span class="detail__spec-value">{{ p.area }} m²</span>
+            </li>
+            <li class="detail__spec">
+              <span class="detail__spec-label">Parqueaderos</span>
+              <span class="detail__spec-value">{{ p.parking }}</span>
+            </li>
+            <li class="detail__spec">
+              <span class="detail__spec-label">Tipo</span>
+              <span class="detail__spec-value">{{ p.type }}</span>
+            </li>
+          </ul>
+
+          <a
+            class="btn btn--primary detail__cta"
+            [href]="visitHref"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="detail__cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                fill-rule="evenodd"
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.347.52-.52.174-.174.232-.298.347-.497.116-.199.058-.372-.03-.52-.086-.148-.66-1.59-.904-2.177-.238-.573-.48-.494-.66-.503-.17-.008-.365-.01-.56-.01-.194 0-.51.073-.777.372-.267.298-1.02.995-1.02 2.426 0 1.43 1.043 2.813 1.189 3.008.145.196 2.05 3.13 4.965 4.39.694.3 1.235.478 1.657.612.696.221 1.33.19 1.83.115.558-.083 1.719-.703 1.962-1.382.242-.68.242-1.262.17-1.383-.073-.12-.27-.194-.567-.343zm2.948-10.933A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.366-8.452z"
+              />
+            </svg>
+            Agendar visita
+          </a>
+
+          <a
+            class="detail__secondary"
+            [href]="mapsHref"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver ubicación en el mapa
+          </a>
+        </aside>
+      </div>
+
+      <div class="detail__body">
+        <div class="detail__block">
+          <h2 class="detail__block-title">Descripción</h2>
+          <p class="detail__text">{{ description }}</p>
+        </div>
+
+        <div class="detail__block">
+          <h2 class="detail__block-title">Ubicación</h2>
+
+          <div class="detail__map" role="img" [attr.aria-label]="'Mapa de ' + p.neighborhood">
+            <span class="detail__map-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path
+                  d="M12 21s6.6-5.8 6.6-10.6a6.6 6.6 0 1 0-13.2 0C5.4 15.2 12 21 12 21Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                />
+                <circle cx="12" cy="10.2" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7" />
+              </svg>
+            </span>
+
+            <p class="detail__map-text">{{ p.neighborhood }}, {{ p.city }}</p>
+            <p class="detail__map-hint">Mapa de referencia · la dirección exacta se comparte al agendar</p>
+
+            <a class="btn btn--light detail__map-cta" [href]="mapsHref" target="_blank" rel="noopener noreferrer">
+              Abrir en Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="detail__missing">
+        <h1 class="detail__missing-title">No encontramos este inmueble</h1>
+        <p class="detail__missing-text">
+          El código solicitado no existe o fue retirado del portafolio. Explora el catálogo vigente.
+        </p>
+        <a class="btn btn--primary" [routerLink]="['/comprar']">Ver inmuebles disponibles</a>
+      </div>
+    }
+  </div>
+</section>

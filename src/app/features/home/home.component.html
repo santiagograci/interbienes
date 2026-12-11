@@ -1,0 +1,45 @@
+<app-hero />
+
+<app-stats-bar />
+
+<app-property-grid [properties]="featured" />
+
+<!-- Banner delgado hacia el portal de pagos -->
+<section class="pay-band">
+  <div class="container pay-band__inner">
+    <p class="pay-band__text">
+      <span class="pay-band__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <rect
+            width="20"
+            height="14"
+            x="2"
+            y="5"
+            rx="2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          />
+          <path d="M2 10h20" fill="none" stroke="currentColor" stroke-width="1.8" />
+        </svg>
+      </span>
+      <span><strong>¿Vas a pagar tu arriendo?</strong> Ingresa a nuestro portal de pagos</span>
+    </p>
+
+    <a class="btn btn--primary pay-band__cta" [routerLink]="['/pagos']">
+      Ir a Pagos en Línea
+      <svg class="pay-band__cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M5 12h13M13 6.5 18.5 12 13 17.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </a>
+  </div>
+</section>
+
+<app-cta-banner />

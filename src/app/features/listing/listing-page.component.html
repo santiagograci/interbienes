@@ -1,0 +1,132 @@
+<app-page-header [eyebrow]="eyebrow" [title]="title" [lead]="lead" />
+
+<section class="listing">
+  <div class="container">
+    <app-search-bar
+      class="listing__search"
+      [initialTab]="tab"
+      [initialLocation]="initialLocation"
+      [initialType]="initialType"
+      [initialCode]="initialCode"
+      [initialPriceId]="initialPriceId"
+      [showTabs]="false"
+      [showStatus]="false"
+      (search)="onSearch($event)"
+    />
+
+    <div class="listing__toolbar" #results>
+      <p class="listing__count" role="status" [attr.aria-busy]="loading()">
+        Mostrando
+        <strong>{{ rangeStart() }}-{{ rangeEnd() }}</strong>
+        de
+        <strong>{{ total() }}</strong>
+        {{ total() === 1 ? 'inmueble' : 'inmuebles' }}
+        @if (criteria()?.location; as zone) {
+          <span class="listing__count-detail">en {{ zone }}</span>
+        }
+        @if (criteria()?.type; as propertyType) {
+          <span class="listing__count-detail">· {{ propertyType }}</span>
+        }
+        @if (criteria()?.code; as code) {
+          <span class="listing__count-detail">· código {{ code }}</span>
+        }
+      </p>
+
+      @if (hasFilters) {
+        <button class="listing__clear" type="button" (click)="clearFilters()">
+          Limpiar filtros
+        </button>
+      }
+    </div>
+
+    @if (loading()) {
+      <div class="listing__grid" aria-hidden="true">
+        @for (item of skeletonItems(); track item) {
+          <div class="skeleton-card">
+            <div class="skeleton-card__media"></div>
+
+            <div class="skeleton-card__body">
+              <span class="skeleton-line skeleton-line--xs"></span>
+              <span class="skeleton-line skeleton-line--title"></span>
+              <span class="skeleton-line skeleton-line--sm"></span>
+              <span class="skeleton-line"></span>
+
+              <div class="skeleton-card__footer">
+                <span class="skeleton-line skeleton-line--price"></span>
+                <span class="skeleton-line skeleton-line--xs"></span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else if (pagedResults().length > 0) {
+      <div class="listing__grid">
+        @for (property of pagedResults(); track property.id) {
+          <app-property-card [property]="property" />
+        }
+      </div>
+    } @else {
+      <div class="listing__empty">
+        <svg class="listing__empty-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path
+            d="m16 16 4.5 4.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+
+        <h2 class="listing__empty-title">No encontramos inmuebles con esos filtros</h2>
+        <p class="listing__empty-text">
+          Prueba con otra zona, otro tipo de inmueble o amplía el rango de precio. También puedes
+          escribirnos por WhatsApp y lo buscamos por ti.
+        </p>
+
+        <button class="btn btn--primary" type="button" (click)="clearFilters()">
+          Ver todos los inmuebles
+        </button>
+      </div>
+    }
+
+    @if (totalPages() > 1) {
+      <nav class="pager" aria-label="Paginación de resultados">
+        <button
+          class="pager__arrow"
+          type="button"
+          [disabled]="!hasPrevious() || loading()"
+          (click)="goTo(page() - 1)"
+        >
+          Anterior
+        </button>
+
+        <ul class="pager__list">
+          @for (pageNumber of pages(); track pageNumber) {
+            <li>
+              <button
+                class="pager__page"
+                type="button"
+                [class.pager__page--active]="pageNumber === page()"
+                [attr.aria-current]="pageNumber === page() ? 'page' : null"
+                [attr.aria-label]="'Ir a la página ' + pageNumber"
+                (click)="goTo(pageNumber)"
+              >
+                {{ pageNumber }}
+              </button>
+            </li>
+          }
+        </ul>
+
+        <button
+          class="pager__arrow"
+          type="button"
+          [disabled]="!hasNext() || loading()"
+          (click)="goTo(page() + 1)"
+        >
+          Siguiente
+        </button>
+      </nav>
+    }
+  </div>
+</section>

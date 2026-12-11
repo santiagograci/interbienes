@@ -1,34 +1,57 @@
-import { ChangeDetectionStrategy, Component, computed, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit, computed, output, signal } from '@angular/core';
 
+import { PRICE_RANGES } from '../../core/data/price-ranges';
 import { PropertyType } from '../../core/models/property.model';
-import { SearchCriteria } from '../../core/models/search-criteria.model';
+import { OperationTab, PriceRange, SearchCriteria } from '../../core/models/search-criteria.model';
+import { CustomSelectComponent } from '../../shared/custom-select/custom-select.component';
 
-export type OperationTab = 'Compra' | 'Arriendo' | 'Comercial';
+/** Primera opción de Municipio/Barrio: representa "sin filtro". */
+const ALL_ZONES = 'Todas las zonas';
+
+/** Primera opción de Tipo de inmueble: representa "sin filtro". */
+const ALL_TYPES = 'Todos los tipos';
 
 @Component({
   selector: 'app-search-bar',
   standalone: true,
-  imports: [],
+  imports: [CustomSelectComponent],
   templateUrl: './search-bar.component.html',
   styleUrl: './search-bar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SearchBarComponent {
+export class SearchBarComponent implements OnInit {
+  /** Pestaña con la que arranca el buscador. */
+  @Input() initialTab: OperationTab = 'Compra';
+
+  /** Valores iniciales cuando el listado llega con filtros por query params. */
+  @Input() initialLocation = '';
+  @Input() initialType: PropertyType | '' = '';
+  @Input() initialCode = '';
+  @Input() initialPriceId = '';
+
+  /** Oculta las pestañas cuando la vista ya decidió la operación. */
+  @Input() showTabs = true;
+
+  /** Muestra el resumen de la última búsqueda bajo el formulario. */
+  @Input() showStatus = true;
+
   readonly search = output<SearchCriteria>();
 
   readonly tabs: readonly OperationTab[] = ['Compra', 'Arriendo', 'Comercial'];
 
-  readonly locations: readonly string[] = [
-    'Bogotá',
-    'Medellín',
-    'Cali',
-    'Cartagena',
-    'Barranquilla',
-    'Chía',
+  readonly locationOptions: readonly string[] = [
+    ALL_ZONES,
     'Envigado',
+    'El Poblado',
+    'Laureles',
+    'Sabaneta',
+    'Itagüí',
+    'Bello',
+    'Medellín',
   ];
 
-  readonly propertyTypes: readonly PropertyType[] = [
+  readonly typeOptions: readonly string[] = [
+    ALL_TYPES,
     'Apartamento',
     'Casa',
     'Apartaestudio',
@@ -36,24 +59,28 @@ export class SearchBarComponent {
     'Local',
   ];
 
-  private readonly priceOptionsByTab: Record<OperationTab, readonly string[]> = {
-    Compra: [
-      'Hasta $300.000.000',
-      '$300 a $600 millones',
-      '$600 a $1.000 millones',
-      'Más de $1.000 millones',
-    ],
-    Arriendo: ['Hasta $2.000.000', '$2 a $4 millones', '$4 a $7 millones', 'Más de $7 millones'],
-    Comercial: ['Hasta $5.000.000', '$5 a $10 millones', 'Más de $10 millones'],
-  };
-
   readonly activeTab = signal<OperationTab>('Compra');
   readonly location = signal('');
   readonly type = signal<PropertyType | ''>('');
-  readonly price = signal('');
+  readonly code = signal('');
+  readonly priceId = signal('');
   readonly lastSearch = signal<string | null>(null);
 
-  readonly priceOptions = computed<readonly string[]>(() => this.priceOptionsByTab[this.activeTab()]);
+  readonly priceOptions = computed<readonly PriceRange[]>(() => PRICE_RANGES[this.activeTab()]);
+
+  readonly selectedPrice = computed<PriceRange | null>(() => {
+    const id = this.priceId();
+
+    return id ? (this.priceOptions().find((option) => option.id === id) ?? null) : null;
+  });
+
+  ngOnInit(): void {
+    this.activeTab.set(this.initialTab);
+    this.location.set(this.initialLocation);
+    this.type.set(this.initialType);
+    this.code.set(this.initialCode);
+    this.priceId.set(this.initialPriceId);
+  }
 
   selectTab(tab: OperationTab): void {
     if (this.activeTab() === tab) {
@@ -61,20 +88,24 @@ export class SearchBarComponent {
     }
 
     this.activeTab.set(tab);
-    this.price.set('');
+    this.priceId.set('');
     this.lastSearch.set(null);
   }
 
-  onLocationChange(event: Event): void {
-    this.location.set(this.readSelectValue(event));
+  onLocationSelect(value: string): void {
+    this.location.set(value);
   }
 
-  onTypeChange(event: Event): void {
-    this.type.set(this.readSelectValue(event) as PropertyType | '');
+  onTypeSelect(value: string): void {
+    this.type.set(value as PropertyType | '');
   }
 
   onPriceChange(event: Event): void {
-    this.price.set(this.readSelectValue(event));
+    this.priceId.set((event.target as HTMLSelectElement).value);
+  }
+
+  onCodeChange(event: Event): void {
+    this.code.set((event.target as HTMLInputElement).value);
   }
 
   onSubmit(event: Event): void {
@@ -82,25 +113,27 @@ export class SearchBarComponent {
 
     const tab = this.activeTab();
     const operation = tab === 'Compra' ? 'Venta' : tab;
+    const price = this.selectedPrice();
+    const code = this.code().trim();
 
     this.lastSearch.set(
       [
         tab,
-        this.location() || 'todas las ciudades',
+        this.location() || 'todas las zonas',
         this.type() || 'todos los tipos',
-        this.price() || 'cualquier precio',
-      ].join(' · '),
+        price ? price.label : 'cualquier precio',
+        code ? `código ${code}` : null,
+      ]
+        .filter((part): part is string => part !== null)
+        .join(' · '),
     );
 
     this.search.emit({
       operation,
       location: this.location(),
       type: this.type(),
-      price: this.price(),
+      code,
+      price,
     });
-  }
-
-  private readSelectValue(event: Event): string {
-    return (event.target as HTMLSelectElement).value;
   }
 }

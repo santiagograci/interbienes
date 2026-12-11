@@ -1,15 +1,22 @@
 <article class="card">
   <div class="card__media">
-    <img
-      class="card__image"
-      [src]="property.image"
-      [alt]="property.imageAlt"
-      width="900"
-      height="600"
-      loading="lazy"
-      decoding="async"
-      (error)="onImageError($event)"
-    />
+    <a
+      class="card__media-link"
+      [routerLink]="['/propiedad', property.id]"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <img
+        class="card__image"
+        [src]="property.image"
+        [alt]="property.imageAlt"
+        width="800"
+        height="600"
+        loading="lazy"
+        decoding="async"
+        (error)="onImageError($event)"
+      />
+    </a>
 
     <div class="card__badges">
       <span class="card__badge" [class.card__badge--rent]="property.operation === 'Arriendo'">
@@ -58,22 +65,28 @@
       {{ property.neighborhood }}, {{ property.city }}
     </p>
 
-    <h3 class="card__title">{{ property.title }}</h3>
+    <h3 class="card__title">
+      <a class="card__title-link" [routerLink]="['/propiedad', property.id]">{{ property.title }}</a>
+    </h3>
+
+    <p class="card__code">Código: {{ property.code }}</p>
 
     <ul class="card__specs">
-      <li class="card__spec">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path
-            d="M3 18v-4.6h18V18M5 13.4v-3a1.6 1.6 0 0 1 1.6-1.6h3.2a1.6 1.6 0 0 1 1.6 1.6v3M3 18v2.2M21 18v2.2"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        <span>{{ property.bedrooms }} hab.</span>
-      </li>
+      @if (property.type !== 'Oficina' && property.type !== 'Local') {
+        <li class="card__spec">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              d="M3 18v-4.6h18V18M5 13.4v-3a1.6 1.6 0 0 1 1.6-1.6h3.2a1.6 1.6 0 0 1 1.6 1.6v3M3 18v2.2M21 18v2.2"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>{{ property.bedrooms }} hab.</span>
+        </li>
+      }
 
       <li class="card__spec">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -121,7 +134,11 @@
     <div class="card__footer">
       <p class="card__price">{{ priceLabel }}</p>
 
-      <a class="card__link" href="#propiedades" [attr.aria-label]="'Ver detalle de ' + property.title">
+      <a
+        class="card__link"
+        [routerLink]="['/propiedad', property.id]"
+        [attr.aria-label]="'Ver detalle de ' + property.title"
+      >
         Ver detalle
         <svg class="card__link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path

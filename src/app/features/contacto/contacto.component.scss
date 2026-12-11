@@ -1,0 +1,169 @@
+@use '../../../styles/tokens' as *;
+
+:host {
+  display: block;
+}
+
+.contacto {
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+  background-color: $neutral-50;
+}
+
+.contacto__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+
+  @include from('lg') {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 3rem;
+    align-items: start;
+  }
+}
+
+/* --------------------------------- Datos ---------------------------------- */
+.contacto__info-title {
+  font-size: 1.125rem;
+}
+
+.contacto__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.35rem;
+}
+
+.contacto__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid $neutral-200;
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+.contacto__item-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: $neutral-600;
+}
+
+.contacto__item-value {
+  font-family: $font-display;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: $neutral-900;
+}
+
+.contacto__item-value--link {
+  color: $primary;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.contacto__note {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 3px solid $primary;
+  border-radius: $radius-sm;
+  background-color: $primary-soft;
+}
+
+.contacto__note-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: $primary-dark;
+}
+
+.contacto__note-text {
+  margin-top: 0.3rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: $primary-dark;
+}
+
+/* ---------------------------------- Card ---------------------------------- */
+.contacto__card {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid $neutral-200;
+  border-radius: $radius-lg;
+  background-color: $white;
+  box-shadow: $shadow-md;
+}
+
+.contacto__card-title {
+  font-size: 1.1875rem;
+}
+
+.contacto__card-hint {
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  color: $neutral-600;
+}
+
+.contacto__form {
+  margin-top: 1.35rem;
+}
+
+.contacto__submit {
+  width: 100%;
+}
+
+.contacto__legal {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+  color: $neutral-600;
+}
+
+/* -------------------------------- Confirmación ---------------------------- */
+.contacto__success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding-block: 1rem;
+  text-align: center;
+}
+
+.contacto__success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 0.4rem;
+  border-radius: 50%;
+  background-color: $primary-soft;
+  color: $primary;
+
+  svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.contacto__success-title {
+  font-size: 1.25rem;
+}
+
+.contacto__success-text {
+  max-width: 42ch;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: $neutral-600;
+}
+
+.contacto__success-button {
+  margin-top: 0.9rem;
+}

@@ -1,0 +1,55 @@
+<div class="cs" [class.cs--open]="open()">
+  <button
+    class="cs__trigger"
+    type="button"
+    aria-haspopup="listbox"
+    [attr.aria-expanded]="open()"
+    [attr.aria-label]="ariaLabel"
+    (click)="toggle()"
+  >
+    <span class="cs__label" [class.cs__label--placeholder]="!selectedValue">{{ label }}</span>
+
+    <svg class="cs__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        d="m6 9 6 6 6-6"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+
+  @if (open()) {
+    <ul class="cs__menu" role="listbox" [attr.aria-label]="ariaLabel">
+      @for (option of options; track option) {
+        <li role="presentation">
+          <button
+            class="cs__option"
+            type="button"
+            role="option"
+            [class.cs__option--selected]="isSelected(option)"
+            [attr.aria-selected]="isSelected(option)"
+            (click)="select(option)"
+          >
+            <span class="cs__option-text">{{ option }}</span>
+
+            @if (isSelected(option)) {
+              <svg class="cs__check" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="m5 12.5 4.2 4.2L19 7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            }
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>

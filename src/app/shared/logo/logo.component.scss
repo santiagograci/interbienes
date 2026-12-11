@@ -1,46 +1,34 @@
 @use '../../../styles/tokens' as *;
 
-/*
-  El color NO se fija aquí: el SVG usa `fill="currentColor"`, así que hereda el
-  color del contenedor. El header lo pinta de azul y el footer de blanco.
-*/
 :host {
   display: inline-flex;
   align-items: center;
 }
 
-.logo__svg {
-  height: var(--logo-height, 42px);
+.logo__image {
+  height: var(--logo-height, 50px);
   width: auto;
-  overflow: visible;
+  max-width: 100%;
 }
 
-.logo__mark {
-  transition: fill 0.2s ease;
+/* Respaldo si el CDN del logo no responde */
+.logo__fallback {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  line-height: 1;
+  color: currentColor;
 }
 
-.logo__wordmark {
+.logo__fallback-name {
   font-family: $font-display;
-  font-size: 33px;
+  font-size: 1.15rem;
   font-weight: 800;
-  letter-spacing: -0.4px;
+  letter-spacing: 0.02em;
 }
 
-.logo__tagline {
-  font-family: $font-body;
-  font-size: 9.5px;
+.logo__fallback-tag {
+  font-size: 0.5rem;
   font-weight: 600;
-  letter-spacing: 3.2px;
-  opacity: 0.72;
-}
-
-.logo__slogan text {
-  font-family: $font-body;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.15px;
-}
-
-.logo__slogan--hidden {
-  display: none;
+  letter-spacing: 0.22em;
 }

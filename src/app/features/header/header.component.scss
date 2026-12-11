@@ -44,13 +44,21 @@
   flex-shrink: 0;
 }
 
-/* El logo usa currentColor: este contenedor decide que sea azul. */
+/* Placa blanca: el PNG del logo trae fondo claro, así se ve intencional
+   tanto en tema claro como oscuro. */
+.header__logo-plate {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background-color: $white;
+}
+
 .header__logo {
-  color: $primary;
-  --logo-height: 44px;
+  --logo-height: 48px;
 
   @include from('lg') {
-    --logo-height: 48px;
+    --logo-height: 60px;
   }
 }
 
@@ -98,6 +106,7 @@
 }
 
 .header__link {
+  position: relative;
   padding: 0.7rem 0.85rem;
   border-radius: $radius-sm;
   color: $neutral-700;
@@ -107,9 +116,34 @@
     color 0.18s ease,
     background-color 0.18s ease;
 
+  /* Subrayado animado del enlace activo */
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.15rem;
+    height: 2px;
+    border-radius: 2px;
+    background-color: $primary;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.18s ease;
+  }
+
   &:hover {
     color: $primary;
     background-color: $neutral-100;
+  }
+
+  &--active {
+    color: $primary;
+    background-color: $primary-soft;
+    font-weight: 600;
+
+    &::after {
+      transform: scaleX(1);
+    }
   }
 }
 

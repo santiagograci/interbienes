@@ -1,0 +1,344 @@
+@use '../../../styles/tokens' as *;
+
+:host {
+  display: block;
+}
+
+.detail {
+  padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(3rem, 6vw, 5rem);
+  background-color: var(--ib-bg);
+}
+
+/* -------------------------------- Volver ---------------------------------- */
+.detail__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+  padding: 0.45rem 0.9rem 0.45rem 0.6rem;
+  border: 1px solid var(--ib-border);
+  border-radius: $radius-pill;
+  background-color: var(--ib-surface);
+  color: var(--ib-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    border-color: $primary;
+    color: var(--ib-accent);
+  }
+}
+
+/* --------------------------------- Grid ----------------------------------- */
+.detail__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+
+  @include from('lg') {
+    grid-template-columns: 1.55fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+}
+
+/* -------------------------------- Galería --------------------------------- */
+.detail__figure {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  border-radius: $radius-lg;
+  background-color: var(--ib-surface-muted);
+  overflow: hidden;
+}
+
+.detail__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail__badge {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: $radius-pill;
+  background-color: $primary;
+  color: $white;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+
+  &--rent {
+    background-color: $neutral-900;
+  }
+}
+
+.detail__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+
+.detail__thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: $radius-sm;
+  background-color: transparent;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    opacity 0.18s ease,
+    transform 0.18s ease;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 74px;
+    object-fit: cover;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &--active {
+    border-color: $primary;
+  }
+}
+
+/* -------------------------------- Aside ----------------------------------- */
+.detail__aside {
+  padding: 1.5rem;
+  border: 1px solid var(--ib-border);
+  border-radius: $radius-lg;
+  background-color: var(--ib-surface);
+  box-shadow: $shadow-sm;
+
+  @include from('lg') {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.detail__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ib-accent);
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.detail__title {
+  margin-top: 0.55rem;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  line-height: 1.2;
+}
+
+.detail__code {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ib-text-muted);
+}
+
+.detail__price {
+  margin-top: 1rem;
+  font-family: $font-display;
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ib-text);
+}
+
+/* ------------------------------- Especificaciones ------------------------- */
+.detail__specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--ib-border);
+}
+
+.detail__spec {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.detail__spec-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ib-text-muted);
+}
+
+.detail__spec-value {
+  font-family: $font-display;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ib-text);
+}
+
+/* --------------------------------- CTA ------------------------------------ */
+.detail__cta {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.detail__cta-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.detail__secondary {
+  display: block;
+  margin-top: 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--ib-accent);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* ------------------------------- Descripción ------------------------------ */
+.detail__body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+
+  @include from('lg') {
+    grid-template-columns: 1.55fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.detail__block {
+  padding: 1.5rem;
+  border: 1px solid var(--ib-border);
+  border-radius: $radius-lg;
+  background-color: var(--ib-surface);
+}
+
+.detail__block-title {
+  font-size: 1.125rem;
+}
+
+.detail__text {
+  margin-top: 0.7rem;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--ib-text-muted);
+}
+
+/* ---------------------------------- Mapa ---------------------------------- */
+.detail__map {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+  padding: 1.75rem 1.25rem;
+  border: 1px dashed var(--ib-border);
+  border-radius: $radius-md;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      var(--ib-surface-sunken) 0 12px,
+      var(--ib-surface) 12px 24px
+    );
+  text-align: center;
+}
+
+.detail__map-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: $primary;
+  color: $white;
+  box-shadow: $shadow-primary;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.detail__map-text {
+  font-family: $font-display;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ib-text);
+}
+
+.detail__map-hint {
+  max-width: 32ch;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--ib-text-muted);
+}
+
+.detail__map-cta {
+  margin-top: 0.65rem;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.8125rem;
+}
+
+/* ------------------------------ No encontrado ----------------------------- */
+.detail__missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding: clamp(3rem, 8vw, 5rem) 1.5rem;
+  border: 1px solid var(--ib-border);
+  border-radius: $radius-lg;
+  background-color: var(--ib-surface);
+  text-align: center;
+}
+
+.detail__missing-title {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+.detail__missing-text {
+  max-width: 46ch;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ib-text-muted);
+}
+
+.detail__missing .btn {
+  margin-top: 0.75rem;
+}

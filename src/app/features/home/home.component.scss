@@ -1,0 +1,76 @@
+@use '../../../styles/tokens' as *;
+
+:host {
+  display: block;
+}
+
+/* Banner delgado: usa las variables de tema para funcionar en claro y oscuro */
+.pay-band {
+  background-color: var(--ib-surface-muted);
+  border-block: 1px solid var(--ib-border);
+}
+
+.pay-band__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding-block: 1.15rem;
+  text-align: center;
+
+  @include from('md') {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1rem;
+    text-align: left;
+  }
+}
+
+.pay-band__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ib-text-muted);
+
+  strong {
+    color: var(--ib-text);
+    font-weight: 700;
+  }
+}
+
+.pay-band__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background-color: var(--ib-surface);
+  color: var(--ib-accent);
+  box-shadow: $shadow-xs;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.pay-band__cta {
+  flex-shrink: 0;
+  padding-block: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.pay-band__cta-icon {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.18s ease;
+}
+
+.pay-band__cta:hover .pay-band__cta-icon {
+  transform: translateX(3px);
+}

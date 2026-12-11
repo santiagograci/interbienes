@@ -1,41 +1,53 @@
-<div class="search">
-  <div class="search__tabs" role="tablist" aria-label="Tipo de operación">
-    @for (tab of tabs; track tab) {
-      <button
-        class="search__tab"
-        type="button"
-        role="tab"
-        [id]="'tab-' + tab"
-        [class.search__tab--active]="activeTab() === tab"
-        [attr.aria-selected]="activeTab() === tab"
-        (click)="selectTab(tab)"
-      >
-        {{ tab }}
-      </button>
-    }
-  </div>
+<div class="search" [class.search--compact]="!showTabs">
+  @if (showTabs) {
+    <div class="search__tabs" role="tablist" aria-label="Tipo de operación">
+      @for (tab of tabs; track tab) {
+        <button
+          class="search__tab"
+          type="button"
+          role="tab"
+          [id]="'tab-' + tab"
+          [class.search__tab--active]="activeTab() === tab"
+          [attr.aria-selected]="activeTab() === tab"
+          (click)="selectTab(tab)"
+        >
+          {{ tab }}
+        </button>
+      }
+    </div>
+  }
 
   <form class="search__form" (submit)="onSubmit($event)" novalidate>
     <div class="search__field">
-      <label class="search__label" for="sb-ubicacion">Ubicación</label>
-      <div class="search__control">
-        <select id="sb-ubicacion" class="search__select" (change)="onLocationChange($event)">
-          <option value="" [selected]="location() === ''">Todas las ciudades</option>
-          @for (city of locations; track city) {
-            <option [value]="city" [selected]="location() === city">{{ city }}</option>
-          }
-        </select>
-      </div>
+      <span class="search__label">Municipio / Barrio</span>
+      <app-custom-select
+        ariaLabel="Municipio o barrio"
+        placeholder="Todas las zonas"
+        [options]="locationOptions"
+        [selectedValue]="location()"
+        (selectionChange)="onLocationSelect($event)"
+      />
     </div>
 
     <div class="search__field">
-      <label class="search__label" for="sb-tipo">Tipo de inmueble</label>
+      <span class="search__label">Tipo de inmueble</span>
+      <app-custom-select
+        ariaLabel="Tipo de inmueble"
+        placeholder="Todos los tipos"
+        [options]="typeOptions"
+        [selectedValue]="type()"
+        (selectionChange)="onTypeSelect($event)"
+      />
+    </div>
+
+    <div class="search__field">
+      <label class="search__label" for="sb-precio">Rango de precio</label>
       <div class="search__control">
-        <select id="sb-tipo" class="search__select" (change)="onTypeChange($event)">
-          <option value="" [selected]="type() === ''">Todos los tipos</option>
-          @for (propertyType of propertyTypes; track propertyType) {
-            <option [value]="propertyType" [selected]="type() === propertyType">
-              {{ propertyType }}
+        <select id="sb-precio" class="search__select" (change)="onPriceChange($event)">
+          <option value="" [selected]="priceId() === ''">Cualquier precio</option>
+          @for (option of priceOptions(); track option.id) {
+            <option [value]="option.id" [selected]="priceId() === option.id">
+              {{ option.label }}
             </option>
           }
         </select>
@@ -43,27 +55,24 @@
     </div>
 
     <div class="search__field">
-      <label class="search__label" for="sb-precio">Rango de precio</label>
+      <label class="search__label" for="sb-codigo">Código</label>
       <div class="search__control">
-        <select id="sb-precio" class="search__select" (change)="onPriceChange($event)">
-          <option value="" [selected]="price() === ''">Cualquier precio</option>
-          @for (option of priceOptions(); track option) {
-            <option [value]="option" [selected]="price() === option">{{ option }}</option>
-          }
-        </select>
+        <input
+          class="search__input"
+          id="sb-codigo"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="INT-001"
+          [value]="code()"
+          (input)="onCodeChange($event)"
+        />
       </div>
     </div>
 
     <button class="btn btn--primary search__submit" type="submit">
       <svg class="search__submit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <circle
-          cx="11"
-          cy="11"
-          r="6.5"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        />
+        <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" />
         <path
           d="m16 16 4.5 4.5"
           fill="none"
@@ -76,9 +85,11 @@
     </button>
   </form>
 
-  @if (lastSearch(); as summary) {
-    <p class="search__status" role="status">
-      Buscando: <strong>{{ summary }}</strong>
-    </p>
+  @if (showStatus) {
+    @if (lastSearch(); as summary) {
+      <p class="search__status" role="status">
+        Buscando: <strong>{{ summary }}</strong>
+      </p>
+    }
   }
 </div>

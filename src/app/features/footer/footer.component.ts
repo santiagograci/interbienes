@@ -1,10 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { LogoComponent } from '../../shared/logo/logo.component';
 
 interface FooterLink {
   readonly label: string;
-  readonly href: string;
+  /** Ruta interna: se navega con routerLink. */
+  readonly routerLink?: string;
+  /** Filtros que viajan como query params a la ruta interna. */
+  readonly queryParams?: Record<string, string>;
+  /** Enlace externo, teléfono o correo: se usa href. */
+  readonly href?: string;
+  /** Abre en pestaña nueva (mapas). */
+  readonly external?: boolean;
 }
 
 interface FooterColumn {
@@ -22,7 +30,7 @@ interface SocialLink {
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [LogoComponent],
+  imports: [RouterLink, LogoComponent],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -30,34 +38,61 @@ interface SocialLink {
 export class FooterComponent {
   readonly year = new Date().getFullYear();
 
+  /** Datos reales de la compañía. */
+  readonly telefonoMovil = '1573243004220';
+  readonly telefonoFijo = '+576043221922';
+  readonly telefonoFijoLabel = '+57 604 322 1922';
+  readonly email = 'inmobiliaria@interbienes.co';
+  readonly direccion = 'Carrera 43 A #27 A Sur 86, Centro Ejecutivo La Casona - Oficina 302 - 4';
+  readonly ciudad = 'Envigado, Antioquia, Colombia';
+  readonly mapsUrl =
+    'https://maps.google.com/?q=Carrera+43A+%2327A+Sur+86,+Centro+Ejecutivo+La+Casona,+Envigado,+Antioquia';
+
   readonly columns: readonly FooterColumn[] = [
     {
       title: 'Inmuebles',
       links: [
-        { label: 'Apartamentos en venta', href: '#propiedades' },
-        { label: 'Casas en venta', href: '#propiedades' },
-        { label: 'Arriendos en Bogotá', href: '#propiedades' },
-        { label: 'Arriendos en Medellín', href: '#propiedades' },
-        { label: 'Oficinas y locales', href: '#propiedades' },
+        {
+          label: 'Casas en Envigado',
+          routerLink: '/comprar',
+          queryParams: { municipio: 'Envigado', tipo: 'Casa' },
+        },
+        {
+          label: 'Apartamentos en El Poblado',
+          routerLink: '/comprar',
+          queryParams: { municipio: 'El Poblado', tipo: 'Apartamento' },
+        },
+        {
+          label: 'Arriendos en Laureles',
+          routerLink: '/arrendar',
+          queryParams: { municipio: 'Laureles' },
+        },
+        { label: 'Oficinas y locales', routerLink: '/comercial' },
+        {
+          label: 'Inmuebles en Sabaneta',
+          routerLink: '/comprar',
+          queryParams: { municipio: 'Sabaneta' },
+        },
       ],
     },
     {
       title: 'Compañía',
       links: [
-        { label: 'Quiénes somos', href: '#nosotros' },
-        { label: 'Consignar inmueble', href: '#consignar' },
-        { label: 'Nuestros asesores', href: '#nosotros' },
-        { label: 'Trabaja con nosotros', href: '#contacto' },
-        { label: 'Blog inmobiliario', href: '#propiedades' },
+        { label: 'Quiénes somos', routerLink: '/nosotros' },
+        { label: 'Consignar inmueble', routerLink: '/consignar' },
+        { label: 'Nuestros asesores', routerLink: '/nosotros' },
+        { label: 'Pagos en línea', routerLink: '/pagos' },
+        { label: 'Contacto y PQRS', routerLink: '/contacto' },
       ],
     },
     {
       title: 'Contacto',
       links: [
-        { label: 'Calle 90 # 11-27, Bogotá', href: 'https://maps.google.com/?q=Calle+90+11-27+Bogota' },
-        { label: '+57 601 745 0200', href: 'tel:+576017450200' },
-        { label: 'contacto@interbienes.com', href: 'mailto:contacto@interbienes.com' },
-        { label: 'Lun a vie · 8:00 a 18:00', href: 'tel:+576017450200' },
+        { label: this.direccion, href: this.mapsUrl, external: true },
+        { label: this.ciudad, href: this.mapsUrl, external: true },
+        { label: this.telefonoMovil, href: `tel:${this.telefonoMovil}` },
+        { label: this.telefonoFijoLabel, href: `tel:${this.telefonoFijo}` },
+        { label: this.email, href: `mailto:${this.email}` },
       ],
     },
   ];
@@ -84,8 +119,8 @@ export class FooterComponent {
   ];
 
   readonly legal: readonly FooterLink[] = [
-    { label: 'Política de privacidad', href: '#contacto' },
-    { label: 'Términos y condiciones', href: '#contacto' },
-    { label: 'Tratamiento de datos', href: '#contacto' },
+    { label: 'Políticas de privacidad', routerLink: '/contacto' },
+    { label: 'Términos y condiciones', routerLink: '/contacto' },
+    { label: 'Tratamiento de datos', routerLink: '/contacto' },
   ];
 }

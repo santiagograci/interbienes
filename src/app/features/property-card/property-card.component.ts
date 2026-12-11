@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, Input, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { Property } from '../../core/models/property.model';
 
 @Component({
   selector: 'app-property-card',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './property-card.component.html',
   styleUrl: './property-card.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

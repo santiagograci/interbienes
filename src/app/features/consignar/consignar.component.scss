@@ -1,0 +1,171 @@
+@use '../../../styles/tokens' as *;
+
+:host {
+  display: block;
+}
+
+.consignar {
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+  background-color: $neutral-50;
+}
+
+.consignar__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+
+  @include from('lg') {
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+}
+
+/* -------------------------------- Columna --------------------------------- */
+.consignar__subtitle {
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  line-height: 1.15;
+}
+
+.consignar__text {
+  margin-top: 0.9rem;
+  font-size: 0.975rem;
+  line-height: 1.7;
+  color: $neutral-600;
+}
+
+.consignar__benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+}
+
+.consignar__benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: $neutral-700;
+}
+
+.consignar__benefit-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: $primary-soft;
+  color: $primary;
+
+  svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+.consignar__promise {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid $neutral-200;
+  border-radius: $radius-lg;
+  background-color: $white;
+}
+
+.consignar__promise-value {
+  font-family: $font-display;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  color: $primary;
+  white-space: nowrap;
+}
+
+.consignar__promise-text {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: $neutral-600;
+}
+
+/* ---------------------------------- Card ---------------------------------- */
+.consignar__card {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid $neutral-200;
+  border-radius: $radius-lg;
+  background-color: $white;
+  box-shadow: $shadow-md;
+}
+
+.consignar__card-title {
+  font-size: 1.1875rem;
+}
+
+.consignar__card-hint {
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  color: $neutral-600;
+}
+
+.consignar__form {
+  margin-top: 1.35rem;
+}
+
+.consignar__submit {
+  width: 100%;
+}
+
+.consignar__legal {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+  color: $neutral-600;
+}
+
+/* -------------------------------- Confirmación ---------------------------- */
+.consignar__success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding-block: 1rem;
+  text-align: center;
+}
+
+.consignar__success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 0.4rem;
+  border-radius: 50%;
+  background-color: $primary-soft;
+  color: $primary;
+
+  svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.consignar__success-title {
+  font-size: 1.25rem;
+}
+
+.consignar__success-text {
+  max-width: 40ch;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: $neutral-600;
+}
+
+.consignar__success-button {
+  margin-top: 0.9rem;
+}

@@ -212,3 +212,538 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ------------------------------ Formularios -------------------------------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @include from('sm') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.1rem;
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  min-width: 0;
+
+  &--full {
+    grid-column: 1 / -1;
+  }
+}
+
+.form-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $neutral-700;
+}
+
+.form-control {
+  width: 100%;
+  height: 50px;
+  padding: 0 0.95rem;
+  border: 1px solid $neutral-200;
+  border-radius: $radius-md;
+  background-color: $neutral-50;
+  color: $neutral-900;
+  font-size: 0.9375rem;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+
+  &::placeholder {
+    color: rgba($neutral-600, 0.62);
+  }
+
+  &:hover {
+    border-color: $neutral-300;
+  }
+
+  &:focus {
+    outline: none;
+    background-color: $white;
+    border-color: $primary;
+    box-shadow: 0 0 0 4px rgba(30, 64, 255, 0.14);
+  }
+
+  /* Estado inválido solo después de que el usuario tocó el campo */
+  &.ng-invalid.ng-touched {
+    border-color: $danger;
+    background-color: $danger-soft;
+  }
+
+  &--textarea {
+    height: auto;
+    min-height: 140px;
+    padding: 0.85rem 0.95rem;
+    line-height: 1.6;
+    resize: vertical;
+  }
+}
+
+select.form-control {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 18px 18px;
+  cursor: pointer;
+}
+
+.form-error {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: $danger;
+}
+/* ==========================================================================
+   Tema claro / oscuro
+   La clase .dark-theme se aplica en <html> (ThemeToggleComponent y el script
+   de index.html que corre antes del primer paint).
+   ========================================================================== */
+:root {
+  --ib-bg: #{$white};
+  --ib-surface: #{$white};
+  --ib-surface-muted: #{$neutral-100};
+  --ib-surface-sunken: #{$neutral-50};
+  --ib-border: #{$neutral-200};
+  --ib-text: #{$neutral-900};
+  --ib-text-muted: #{$neutral-600};
+  --ib-accent: #{$primary};
+}
+
+html.dark-theme {
+  --ib-bg: #{$dark-bg};
+  --ib-surface: #{$dark-surface};
+  --ib-surface-muted: #{$dark-surface-muted};
+  --ib-surface-sunken: #{$dark-surface-sunken};
+  --ib-border: #{$dark-border};
+  --ib-text: #{$dark-text};
+  --ib-text-muted: #{$dark-text-muted};
+  --ib-accent: #{$dark-accent};
+
+  color-scheme: dark;
+  background-color: var(--ib-bg);
+}
+
+html.dark-theme body {
+  background-color: var(--ib-bg);
+  color: var(--ib-text-muted);
+}
+
+html.dark-theme h1,
+html.dark-theme h2,
+html.dark-theme h3,
+html.dark-theme h4 {
+  color: var(--ib-text);
+}
+
+html.dark-theme .eyebrow {
+  color: var(--ib-accent);
+}
+
+html.dark-theme ::selection {
+  background: rgba(143, 162, 255, 0.28);
+  color: $white;
+}
+
+/* -------------------------------- Header --------------------------------- */
+html.dark-theme .header {
+  background-color: rgba(30, 41, 59, 0.98);
+  border-bottom-color: var(--ib-border);
+}
+
+html.dark-theme .header--scrolled {
+  background-color: rgba(30, 41, 59, 0.9);
+  border-bottom-color: var(--ib-border);
+}
+
+html.dark-theme .header__nav {
+  background-color: var(--ib-surface);
+  border-bottom-color: var(--ib-border);
+}
+
+html.dark-theme .header__link {
+  color: var(--ib-text);
+}
+
+html.dark-theme .header__link:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--ib-accent);
+}
+
+html.dark-theme .header__link--active {
+  background-color: rgba(30, 64, 255, 0.22);
+  color: var(--ib-accent);
+}
+
+html.dark-theme .header__burger {
+  background-color: var(--ib-surface-sunken);
+  border-color: var(--ib-border);
+}
+
+html.dark-theme .header__burger-line {
+  background-color: var(--ib-text);
+}
+
+html.dark-theme .theme-toggle {
+  background-color: var(--ib-surface-sunken);
+  border-color: var(--ib-border);
+  color: var(--ib-text);
+}
+
+/* ---------------------------- Cabecera interna --------------------------- */
+html.dark-theme .page-header {
+  background:
+    radial-gradient(90% 120% at 50% -10%, rgba(30, 64, 255, 0.22) 0%, rgba(30, 64, 255, 0) 60%),
+    linear-gradient(180deg, #16233c 0%, #0b1120 100%);
+  border-bottom-color: var(--ib-border);
+}
+
+/* ------------------------------- Secciones -------------------------------- */
+html.dark-theme .properties,
+html.dark-theme .nosotros,
+html.dark-theme .listing,
+html.dark-theme .consignar,
+html.dark-theme .contacto,
+html.dark-theme .pagos {
+  background-color: var(--ib-bg);
+}
+
+html.dark-theme .pay-band {
+  background-color: var(--ib-surface-muted);
+  border-color: var(--ib-border);
+}
+
+html.dark-theme .pay-band__text {
+  color: var(--ib-text);
+}
+
+/* --------------------------------- Stats --------------------------------- */
+html.dark-theme .stats {
+  background-color: var(--ib-surface-muted);
+  border-color: var(--ib-border);
+}
+
+html.dark-theme .stats__item {
+  border-left-color: var(--ib-border);
+}
+
+html.dark-theme .stats__icon {
+  background-color: var(--ib-surface);
+  color: var(--ib-accent);
+}
+
+html.dark-theme .stats__value {
+  color: var(--ib-text);
+}
+
+html.dark-theme .stats__label {
+  color: var(--ib-text-muted);
+}
+
+/* -------------------------------- Tarjetas ------------------------------- */
+html.dark-theme .card {
+  background-color: var(--ib-surface);
+  border-color: var(--ib-border);
+}
+
+html.dark-theme .card:hover {
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.8);
+}
+
+html.dark-theme .card__media {
+  background-color: #0f172a;
+}
+
+html.dark-theme .card__title,
+html.dark-theme .card__price {
+  color: var(--ib-text);
+}
+
+html.dark-theme .card__spec {
+  color: var(--ib-text-muted);
+}
+
+html.dark-theme .card__spec svg {
+  color: #64748b;
+}
+
+html.dark-theme .card__code {
+  color: rgba(148, 163, 184, 0.85);
+}
+
+html.dark-theme .card__location,
+html.dark-theme .card__link {
+  color: var(--ib-accent);
+}
+
+html.dark-theme .card__footer {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark-theme .card__fav {
+  background-color: rgba(15, 23, 42, 0.85);
+  color: var(--ib-text);
+}
+
+/* -------------------------------- Buscador ------------------------------- */
+html.dark-theme .search {
+  background-color: var(--ib-surface);
+}
+
+html.dark-theme .search__tabs {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+html.dark-theme .search__tab {
+  color: var(--ib-text-muted);
+}
+
+html.dark-theme .search__tab--active {
+  background-color: $primary;
+  color: $white;
+}
+
+html.dark-theme .search__label {
+  color: var(--ib-text-muted);
+}
+
+html.dark-theme .search__control {
+  background-color: var(--ib-surface-sunken);
+  border-color: var(--ib-border);
+}
+
+html.dark-theme .search__control:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+html.dark-theme .search__select,
+html.dark-theme .search__input {
+  color: var(--ib-text);
+}
+
+html.dark-theme .search__select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+html.dark-theme .search__status {
+  background-color: rgba(30, 64, 255, 0.18);
+  color: #c7d2fe;
+}
+
+/* -------------------------------- Listado -------------------------------- */
+html.dark-theme .listing__count {
+  color: var(--ib-text-muted);
+}
+
+html.dark-theme .listing__count strong {
+  color: var(--ib-text);
+}
+
+html.dark-theme .listing__clear {
+  background-color: var(--ib-surface);
+  border-color: var(--ib-border);
+  color: var(--ib-text);
+}
+
+html.dark-theme .listing__clear:hover {
+  border-color: var(--ib-accent);
+  color: var(--ib-accent);
+}
+
+html.dark-theme .listing__empty {
+  background-color: var(--ib-surface);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+html.dark-theme .listing__empty-text {
+  color: var(--ib-text-muted);
+}
+
+/* --------------------------------- Pagos --------------------------------- */
+html.dark-theme .pagos__title {
+  color: var(--ib-text);
+}
+
+html.dark-theme .pagos__lead {
+  color: var(--ib-text-muted);
+}
+
+html.dark-theme .pagos__action--outline {
+  background-color: var(--ib-surface);
+  color: var(--ib-accent);
+}
+
+html.dark-theme .pagos__action--outline .pagos__action-icon {
+  background-color: rgba(30, 64, 255, 0.2);
+}
+
+html.dark-theme .pagos__action--outline:hover {
+  background-color: $primary;
+  color: $white;
+}
+
+html.dark-theme .pagos__share-link:hover {
+  color: var(--ib-accent);
+  background-color: rgba(143, 162, 255, 0.12);
+}
+
+/* La tarjeta de Palomma se mantiene blanca a propósito: transmite confianza */
+html.dark-theme .pagos__gateway {
+  background-color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ------------------------------- Nosotros -------------------------------- */
+html.dark-theme .nosotros__paragraph,
+html.dark-theme .nosotros__step-text {
+  color: var(--ib-text-muted);
+}
+
+html.dark-theme .nosotros__aside {
+  background-color: var(--ib-surface);
+  border-color: var(--ib-border);
+}
+
+html.dark-theme .nosotros__fact {
+  border-bottom-color: var(--ib-border);
+}
+
+html.dark-theme .nosotros__fact-value {
+  color: var(--ib-text);
+}
+
+html.dark-theme .nosotros__timeline::before {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+html.dark-theme .nosotros__step::before {
+  box-shadow: 0 0 0 4px var(--ib-bg);
+}
+
+html.dark-theme .nosotros__value {
+  background-color: var(--ib-surface);
+  border-color: var(--ib-border);
+}
+
+html.dark-theme .nosotros__value-text {
+  color: var(--ib-text-muted);
+}
+
+/* --------------------------- Consignar y contacto ------------------------ */
+html.dark-theme .consignar__card,
+html.dark-theme .contacto__card,
+html.dark-theme .consignar__promise {
+  background-color: var(--ib-surface);
+  border-color: var(--ib-border);
+}
+
+html.dark-theme .consignar__text,
+html.dark-theme .consignar__benefit,
+html.dark-theme .consignar__legal,
+html.dark-theme .consignar__card-hint,
+html.dark-theme .consignar__success-text,
+html.dark-theme .consignar__promise-text,
+html.dark-theme .contacto__legal,
+html.dark-theme .contacto__card-hint,
+html.dark-theme .contacto__item-label,
+html.dark-theme .contacto__success-text {
+  color: var(--ib-text-muted);
+}
+
+html.dark-theme .contacto__item {
+  border-bottom-color: var(--ib-border);
+}
+
+html.dark-theme .contacto__item-value {
+  color: var(--ib-text);
+}
+
+html.dark-theme .contacto__item-value--link {
+  color: var(--ib-accent);
+}
+
+html.dark-theme .contacto__note {
+  background-color: rgba(30, 64, 255, 0.16);
+}
+
+html.dark-theme .contacto__note-title,
+html.dark-theme .contacto__note-text {
+  color: #c7d2fe;
+}
+
+html.dark-theme .consignar__benefit-icon,
+html.dark-theme .consignar__success-icon,
+html.dark-theme .contacto__success-icon {
+  background-color: rgba(30, 64, 255, 0.2);
+  color: var(--ib-accent);
+}
+
+html.dark-theme .consignar__promise-value {
+  color: var(--ib-accent);
+}
+
+/* ------------------------------- Formularios ----------------------------- */
+html.dark-theme .form-label {
+  color: var(--ib-text-muted);
+}
+
+html.dark-theme .form-control {
+  background-color: var(--ib-surface-sunken);
+  border-color: var(--ib-border);
+  color: var(--ib-text);
+}
+
+html.dark-theme .form-control:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+html.dark-theme .form-control::placeholder {
+  color: rgba(148, 163, 184, 0.7);
+}
+
+html.dark-theme .form-control:focus {
+  background-color: var(--ib-surface-sunken);
+  border-color: var(--ib-accent);
+}
+
+html.dark-theme select.form-control {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+/* Ajustes finos de contraste en oscuro */
+html.dark-theme .properties__all {
+  color: var(--ib-accent);
+  border-bottom-color: rgba(143, 162, 255, 0.35);
+}
+
+html.dark-theme .properties__all:hover {
+  border-bottom-color: var(--ib-accent);
+}
+
+html.dark-theme .nosotros__step-year {
+  color: var(--ib-accent);
+}
+
+html.dark-theme .pagos__share-label {
+  color: var(--ib-text-muted);
+}
+
+html.dark-theme .search__tab:hover {
+  color: var(--ib-accent);
+}
+/* Superficie suave para estados hover (selects personalizados) */
+:root {
+  --ib-primary-soft: #{$primary-soft};
+}
+
+html.dark-theme {
+  --ib-primary-soft: rgba(30, 64, 255, 0.18);
+}

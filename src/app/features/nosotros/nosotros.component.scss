@@ -1,0 +1,177 @@
+@use '../../../styles/tokens' as *;
+
+:host {
+  display: block;
+}
+
+.nosotros {
+  background-color: $white;
+}
+
+/* --------------------------------- Intro ---------------------------------- */
+.nosotros__intro {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+
+  @include from('lg') {
+    grid-template-columns: 1.6fr 1fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+}
+
+.nosotros__subtitle {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+
+.nosotros__paragraph {
+  margin-top: 1.05rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: $neutral-600;
+}
+
+.nosotros__aside {
+  padding: 1.5rem;
+  border: 1px solid $neutral-200;
+  border-radius: $radius-lg;
+  background-color: $neutral-50;
+}
+
+.nosotros__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin: 0;
+}
+
+.nosotros__fact {
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid $neutral-200;
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+.nosotros__fact-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: $neutral-600;
+}
+
+.nosotros__fact-value {
+  margin: 0.25rem 0 0;
+  font-family: $font-display;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: $neutral-900;
+}
+
+/* -------------------------------- Bloques --------------------------------- */
+.nosotros__block {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.nosotros__block-title {
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+}
+
+/* -------------------------------- Historia -------------------------------- */
+.nosotros__timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+  margin-top: 1.6rem;
+  padding-left: 1.75rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    border-radius: 2px;
+    background-color: $neutral-200;
+  }
+}
+
+.nosotros__step {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -1.75rem;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: $primary;
+    box-shadow: 0 0 0 4px $white;
+  }
+}
+
+.nosotros__step-year {
+  display: inline-block;
+  margin-bottom: 0.2rem;
+  font-family: $font-display;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: $primary;
+}
+
+.nosotros__step-title {
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.nosotros__step-text {
+  margin-top: 0.35rem;
+  max-width: 62ch;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: $neutral-600;
+}
+
+/* --------------------------------- Valores -------------------------------- */
+.nosotros__values {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+
+  @include from('md') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.nosotros__value {
+  padding: 1.4rem 1.3rem;
+  border: 1px solid $neutral-200;
+  border-top: 3px solid $primary;
+  border-radius: $radius-md;
+  background-color: $white;
+  box-shadow: $shadow-xs;
+}
+
+.nosotros__value-title {
+  font-size: 1.0625rem;
+}
+
+.nosotros__value-text {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: $neutral-600;
+}
