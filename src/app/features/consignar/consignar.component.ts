@@ -1,19 +1,26 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
+import { PageLoaderComponent } from '../../shared/page-loader/page-loader.component';
 
 type FieldName = 'nombre' | 'telefono' | 'email' | 'tipoInmueble' | 'ciudad';
 
 @Component({
   selector: 'app-consignar',
   standalone: true,
-  imports: [ReactiveFormsModule, PageHeaderComponent],
+  imports: [ReactiveFormsModule, PageHeaderComponent, PageLoaderComponent],
   templateUrl: './consignar.component.html',
   styleUrl: './consignar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ConsignarComponent {
+export class ConsignarComponent implements OnInit {
+  readonly loading = signal(true);
+
+  ngOnInit(): void {
+    window.setTimeout(() => this.loading.set(false), 1500);
+  }
+
   private readonly fb = inject(FormBuilder);
 
   readonly tiposInmueble: readonly string[] = [

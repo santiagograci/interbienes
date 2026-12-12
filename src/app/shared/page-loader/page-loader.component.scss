@@ -264,3 +264,49 @@
     stroke-dashoffset: 0;
   }
 }
+
+/* ------------------------------- Llave girando ---------------------------- */
+.key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 18px;
+  border: 1px solid var(--ib-border);
+  border-radius: 16px;
+  background-color: var(--ib-surface);
+  box-shadow: $shadow-sm;
+  animation: key-turn 2.4s ease-in-out infinite;
+}
+
+.key__svg {
+  width: 124px;
+  height: 64px;
+  color: $primary;
+}
+
+.key__bow,
+.key__hole,
+.key__shaft,
+.key__teeth {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes key-turn {
+  0%,
+  100% {
+    transform: rotate(-11deg);
+  }
+  50% {
+    transform: rotate(11deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key {
+    animation: none;
+  }
+}

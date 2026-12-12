@@ -112,11 +112,11 @@
   color: $neutral-700;
   font-size: 0.9375rem;
   font-weight: 500;
-  transition:
-    color 0.18s ease,
-    background-color 0.18s ease;
+  transition: color 0.18s ease;
 
-  /* Subrayado animado del enlace activo */
+  /* Subrayado animado: crece de izquierda a derecha al pasar el cursor
+     y queda fijo en el enlace activo. Usa currentColor para adaptarse
+     al azul del tema claro y al acento del tema oscuro. */
   &::after {
     content: '';
     position: absolute;
@@ -125,15 +125,22 @@
     bottom: 0.15rem;
     height: 2px;
     border-radius: 2px;
-    background-color: $primary;
+    background-color: currentColor;
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 0.18s ease;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   &:hover {
     color: $primary;
-    background-color: $neutral-100;
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &:focus-visible::after {
+    transform: scaleX(1);
   }
 
   &--active {
@@ -162,6 +169,8 @@
 .header__cta {
   padding: 0.75rem 1.3rem;
   font-size: 0.875rem;
+  /* Pulso suave para llamar la atención sin mover el layout */
+  animation: cta-pulse 3.2s ease-out infinite;
 
   &--desktop {
     display: none;
@@ -226,5 +235,20 @@
 
   .header__burger-line:nth-child(3) {
     transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+/* Anillo de pulso del CTA (respeta prefers-reduced-motion global) */
+@keyframes cta-pulse {
+  0%,
+  100% {
+    box-shadow:
+      $shadow-primary,
+      0 0 0 0 rgba(30, 64, 255, 0.45);
+  }
+  70% {
+    box-shadow:
+      $shadow-primary,
+      0 0 0 10px rgba(30, 64, 255, 0);
   }
 }

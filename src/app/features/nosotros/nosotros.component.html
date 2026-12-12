@@ -1,3 +1,6 @@
+@if (loading()) {
+  <app-page-loader type="logo" />
+} @else {
 <app-page-header
   eyebrow="Quiénes somos"
   title="Veinte años acompañando decisiones de patrimonio"
@@ -75,3 +78,4 @@
 </section>
 
 <app-stats-bar />
+}

@@ -1,3 +1,6 @@
+@if (loading()) {
+  <app-page-loader type="consignar" />
+} @else {
 <app-page-header
   eyebrow="Consignación"
   title="Vende o arrienda tu inmueble con los expertos"
@@ -156,3 +159,4 @@
     </div>
   </div>
 </section>
+}

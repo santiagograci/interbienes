@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 import { LogoComponent } from '../logo/logo.component';
 
-export type LoaderType = 'logo' | 'arrendar' | 'comprar' | 'pagos';
+export type LoaderType = 'logo' | 'arrendar' | 'comprar' | 'pagos' | 'consignar';
 
 /** Pantalla de carga temática con animación propia por tipo. */
 @Component({
@@ -31,6 +31,8 @@ export class PageLoaderComponent {
         return 'Construyendo las mejores opciones…';
       case 'pagos':
         return 'Conectando con la pasarela segura…';
+      case 'consignar':
+        return 'Preparando la entrega de llaves…';
       default:
         return 'Cargando Interbienes…';
     }

@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
 
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
+import { PageLoaderComponent } from '../../shared/page-loader/page-loader.component';
 import { StatsBarComponent } from '../stats-bar/stats-bar.component';
 
 interface Hito {
@@ -17,12 +18,18 @@ interface Valor {
 @Component({
   selector: 'app-nosotros',
   standalone: true,
-  imports: [PageHeaderComponent, StatsBarComponent],
+  imports: [PageHeaderComponent, StatsBarComponent, PageLoaderComponent],
   templateUrl: './nosotros.component.html',
   styleUrl: './nosotros.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NosotrosComponent {
+export class NosotrosComponent implements OnInit {
+  readonly loading = signal(true);
+
+  ngOnInit(): void {
+    window.setTimeout(() => this.loading.set(false), 1500);
+  }
+
   readonly hitos: readonly Hito[] = [
     {
       year: '2004',

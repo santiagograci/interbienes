@@ -139,10 +139,19 @@ chat. El botón "Restaurar demo" vuelve a los 50 inmuebles originales.
 
 ## Pantallas de carga
 
-`app-page-loader` recibe `type` (`logo`, `arrendar`, `comprar`, `pagos`) y muestra
-una animación propia: el logo con fade + pulse, una puerta que se abre, una casa que
-se dibuja trazo a trazo y una tarjeta de pago que flota con su check. Cada vista
-correspondiente muestra el loader durante 1,5 s al entrar.
+`app-page-loader` recibe `type` y muestra una animación propia por vista:
+
+| `type` | Vista | Animación |
+| --- | --- | --- |
+| `logo` | `/` y `/nosotros` | Logo sobre placa blanca con fade + pulse |
+| `comprar` | `/comprar` y `/comercial` | Casa que se dibuja trazo a trazo |
+| `arrendar` | `/arrendar` | Puerta que se abre en perspectiva |
+| `consignar` | `/consignar` | Llave que gira sobre una tarjeta |
+| `pagos` | `/pagos` | Tarjeta de pago que flota con su check |
+
+Cada vista muestra el loader durante 1,5 s al entrar (`signal` + `setTimeout` en
+`ngOnInit`). El header, además, anima sus enlaces con un subrayado que crece de
+izquierda a derecha y un pulso suave en el botón "Publica tu inmueble".
 
 ## Catálogo y paginación
 
