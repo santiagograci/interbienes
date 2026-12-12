@@ -4,12 +4,15 @@ import { Router, RouterLink } from '@angular/router';
 import { Property } from '../../../core/models/property.model';
 import { AuthService } from '../../../core/services/auth.service';
 import { PropertyService } from '../../../core/services/property.service';
+import { FacturacionComponent } from '../facturacion/facturacion.component';
 
-/** Tabla de gestión del inventario con edición y borrado. */
+type AdminTab = 'inmuebles' | 'facturacion';
+
+/** Panel de administración: inventario y facturación electrónica. */
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, FacturacionComponent],
   templateUrl: './admin-dashboard.component.html',
   styleUrl: './admin-dashboard.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,6 +25,7 @@ export class AdminDashboardComponent {
   readonly rows = this.properties.all;
   readonly stats = this.properties.stats;
   readonly pendingDelete = signal<number | null>(null);
+  readonly tab = signal<AdminTab>('inmuebles');
 
   private readonly priceFormatter = new Intl.NumberFormat('es-CO', {
     style: 'currency',

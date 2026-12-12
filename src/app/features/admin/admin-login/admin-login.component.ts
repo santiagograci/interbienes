@@ -5,7 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { LogoComponent } from '../../../shared/logo/logo.component';
 
-/** Login simulado del panel: admin / 1234. */
+/** Login simulado del panel de administración. */
 @Component({
   selector: 'app-admin-login',
   standalone: true,
@@ -18,6 +18,10 @@ export class AdminLoginComponent {
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+
+  /** Credenciales mostradas en la pista y usadas por el acceso rápido. */
+  readonly demoUser = AuthService.DEMO_USER;
+  readonly demoPass = AuthService.DEMO_PASS;
 
   readonly form = this.fb.nonNullable.group({
     usuario: ['admin', [Validators.required]],
@@ -35,6 +39,25 @@ export class AdminLoginComponent {
     const { usuario, clave } = this.form.getRawValue();
 
     if (this.auth.login(usuario, clave)) {
+      this.error.set(false);
+      void this.router.navigate(['/admin']);
+      return;
+    }
+
+    this.error.set(true);
+  }
+
+  /**
+   * Acceso rápido de demostración: rellena el formulario con las credenciales
+   * por defecto, inicia sesión y entra al panel sin pasar por el submit.
+   */
+  onDemo(): void {
+    this.form.setValue({
+      usuario: AuthService.DEMO_USER,
+      clave: AuthService.DEMO_PASS,
+    });
+
+    if (this.auth.loginDemo()) {
       this.error.set(false);
       void this.router.navigate(['/admin']);
       return;

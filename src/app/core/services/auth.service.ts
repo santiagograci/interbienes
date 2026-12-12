@@ -2,18 +2,19 @@ import { Injectable, signal } from '@angular/core';
 
 const STORAGE_KEY = 'interbienes-admin-session';
 
-/** Login simulado del panel de administración (admin / 1234). */
+/** Login simulado del panel de administración. */
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-private static readonly USER = 'admin@interbienes.com.co'; // O solo 'interbienes'
-private static readonly PASS = 'Interbienes2026*'; // Una clave difícil de adivinar
+  /** Credenciales por defecto; también las usa el acceso rápido de demostración. */
+  static readonly DEMO_USER = 'admin@interbienes.com.co';
+  static readonly DEMO_PASS = 'Interbienes2026*';
 
   private readonly session = signal<boolean>(this.read());
 
   readonly isLoggedIn = this.session.asReadonly();
 
   login(usuario: string, clave: string): boolean {
-    const valid = usuario.trim() === AuthService.USER && clave === AuthService.PASS;
+    const valid = usuario.trim() === AuthService.DEMO_USER && clave === AuthService.DEMO_PASS;
 
     if (valid) {
       this.session.set(true);
@@ -26,6 +27,11 @@ private static readonly PASS = 'Interbienes2026*'; // Una clave difícil de adiv
     }
 
     return valid;
+  }
+
+  /** Acceso rápido para demos: entra con las credenciales por defecto. */
+  loginDemo(): boolean {
+    return this.login(AuthService.DEMO_USER, AuthService.DEMO_PASS);
   }
 
   logout(): void {

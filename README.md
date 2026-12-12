@@ -26,7 +26,7 @@ npm run build   # build de producción en dist/interbienes-demo
 | `/comercial` | `ComercialComponent` | Oficinas y locales (5 inmuebles)                              |
 | `/propiedad/:id` | `PropertyDetailComponent` | Ficha con galería, mapa y CTA de visita           |
 | `/admin`     | `AdminDashboardComponent` | Tabla CRUD del inventario (requiere sesión)                |
-| `/admin/login` | `AdminLoginComponent` | Login simulado: admin / 1234                                 |
+| `/admin/login` | `AdminLoginComponent` | Login simulado con las credenciales del equipo                                 |
 | `/admin/nuevo` · `/admin/editar/:id` | `PropertyFormComponent` | Alta y edición de inmuebles          |
 | `/consignar` | `ConsignarComponent` | Formulario reactivo para dueños                               |
 | `/nosotros`  | `NosotrosComponent`  | Historia, hitos y valores institucionales                     |
@@ -129,7 +129,7 @@ src/
 ## Panel de administración
 
 `/admin` está protegido por `adminGuard`; sin sesión redirige a `/admin/login`
-(usuario **admin**, contraseña **1234**). El dashboard lista los 50 inmuebles con
+(las credenciales están en AuthService). El dashboard lista los 50 inmuebles con
 sus totales y permite crear, editar, publicar/despublicar y eliminar.
 
 Todo pasa por `PropertyService`, que guarda el inventario en un `signal` y lo

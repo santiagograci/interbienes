@@ -1,0 +1,229 @@
+<section class="billing">
+  <header class="billing__head">
+    <div class="billing__intro">
+      <h2 class="billing__title">Facturación electrónica</h2>
+      <p class="billing__lead">
+        Historial de facturas emitidas y pendientes. Los documentos son simulados: aún no hay
+        conexión real con la DIAN.
+      </p>
+    </div>
+
+    <button class="btn btn--primary billing__new" type="button" (click)="openNew()">
+      + Nueva Factura Electrónica
+    </button>
+  </header>
+
+  @if (pendingCount() > 0) {
+    <p class="billing__notice">
+      Tienes <strong>{{ pendingCount() }}</strong>
+      {{ pendingCount() === 1 ? 'factura pendiente' : 'facturas pendientes' }} por emitir.
+    </p>
+  }
+
+  <div class="billing__table-wrap">
+    <table class="billing__table">
+      <thead>
+        <tr>
+          <th scope="col">Factura</th>
+          <th scope="col">Cliente</th>
+          <th scope="col">Concepto</th>
+          <th scope="col">Total</th>
+          <th scope="col">Estado</th>
+          <th scope="col" class="billing__cell-actions">Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (invoice of invoices(); track invoice.id) {
+          <tr>
+            <td class="billing__number">
+              {{ invoice.number }}
+              <span class="billing__date">{{ invoice.date }}</span>
+            </td>
+            <td>{{ invoice.client }}</td>
+            <td class="billing__concept">{{ invoice.concept }}</td>
+            <td class="billing__total">{{ formatCop(invoice.total) }}</td>
+            <td>
+              <span
+                class="billing__status"
+                [class.billing__status--pending]="invoice.status === 'Pendiente'"
+              >
+                {{ invoice.status }}
+              </span>
+            </td>
+            <td class="billing__cell-actions">
+              @if (invoice.issued) {
+                <button class="billing__mini" type="button" (click)="simulate('pdf')">Ver PDF</button>
+                <button class="billing__mini" type="button" (click)="simulate('xml')">XML</button>
+              } @else {
+                <button
+                  class="billing__mini billing__mini--primary"
+                  type="button"
+                  (click)="openFor(invoice)"
+                >
+                  Generar Factura
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (feedback()) {
+    <p class="billing__feedback" role="status">{{ feedback() }}</p>
+  }
+</section>
+
+@if (modalOpen()) {
+  <div class="modal" role="presentation" (click)="close()">
+    <div
+      class="modal__card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="billing-modal-title"
+      (click)="$event.stopPropagation()"
+    >
+      @if (status() === 'loading') {
+        <div class="modal__loading" role="status" aria-live="polite">
+          <span class="modal__spinner" aria-hidden="true"></span>
+          <p class="modal__loading-title">Emitiendo factura ante la DIAN…</p>
+          <p class="modal__loading-text">Validando CUFE y firma electrónica. No cierres esta ventana.</p>
+        </div>
+      } @else if (status() === 'success') {
+        <div class="modal__success" role="status" aria-live="polite">
+          <span class="modal__success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path
+                d="m5 12.5 4.2 4.2L19 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+
+          <h2 class="modal__title" id="billing-modal-title">Factura Electrónica Generada con Éxito</h2>
+          <p class="modal__text">El documento quedó registrado y disponible en el historial.</p>
+
+          <p class="modal__cufe">
+            <span class="modal__cufe-label">CUFE</span>
+            <code class="modal__cufe-value">{{ issuedCufe() }}</code>
+          </p>
+
+          <div class="modal__actions">
+            <button class="btn btn--primary" type="button" (click)="simulate('pdf')">
+              Descargar PDF
+            </button>
+            <button class="btn modal__ghost" type="button" (click)="simulate('mail')">
+              Enviar por Correo
+            </button>
+          </div>
+
+          @if (feedback()) {
+            <p class="modal__feedback" role="status">{{ feedback() }}</p>
+          }
+
+          <button class="modal__link" type="button" (click)="close()">Cerrar</button>
+        </div>
+      } @else {
+        <header class="modal__head">
+          <div>
+            <h2 class="modal__title" id="billing-modal-title">Nueva factura electrónica</h2>
+            <p class="modal__subtitle">Completa los datos del documento para emitirlo.</p>
+          </div>
+
+          <button class="modal__close" type="button" aria-label="Cerrar" (click)="close()">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M6 6l12 12M18 6 6 18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </header>
+
+        <form class="modal__form billing__form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="form-field form-field--full">
+            <label class="form-label" for="bi-property">Seleccionar inmueble</label>
+            <select
+              class="form-control"
+              id="bi-property"
+              formControlName="propertyId"
+              (change)="onPropertyChange($event)"
+            >
+              <option [value]="0">Escoge un inmueble</option>
+              @for (property of options(); track property.id) {
+                <option [value]="property.id">
+                  {{ property.code }} · {{ property.type }} · {{ property.neighborhood }} ({{
+                    property.operation
+                  }})
+                </option>
+              }
+            </select>
+            @if (form.controls.propertyId.touched && form.controls.propertyId.invalid) {
+              <p class="form-error">Selecciona el inmueble a facturar.</p>
+            }
+            <p class="modal__hint">
+              El monto se completa automáticamente para inmuebles en arriendo.
+            </p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="bi-nit">NIT / Cédula del cliente</label>
+            <input
+              class="form-control"
+              id="bi-nit"
+              type="text"
+              inputmode="numeric"
+              formControlName="nit"
+              placeholder="1020304050"
+            />
+            @if (form.controls.nit.touched && form.controls.nit.invalid) {
+              <p class="form-error">Ingresa entre 6 y 12 dígitos.</p>
+            }
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="bi-client">Nombre del cliente</label>
+            <input
+              class="form-control"
+              id="bi-client"
+              type="text"
+              formControlName="clientName"
+              placeholder="Juan Pérez"
+            />
+            @if (form.controls.clientName.touched && form.controls.clientName.invalid) {
+              <p class="form-error">Escribe el nombre completo.</p>
+            }
+          </div>
+
+          <div class="form-field form-field--full">
+            <label class="form-label" for="bi-amount">Monto a facturar (COP)</label>
+            <input
+              class="form-control"
+              id="bi-amount"
+              type="number"
+              min="1"
+              formControlName="amount"
+            />
+            @if (form.controls.amount.touched && form.controls.amount.invalid) {
+              <p class="form-error">El monto debe ser mayor a cero.</p>
+            }
+          </div>
+
+          <div class="modal__actions form-field--full">
+            <button class="btn modal__ghost" type="button" (click)="close()">Cancelar</button>
+            <button class="btn btn--primary" type="submit">Emitir Factura a la DIAN</button>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+}

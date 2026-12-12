@@ -87,3 +87,58 @@
     text-decoration: underline;
   }
 }
+
+/* --------------------------- Acceso rápido demo --------------------------- */
+.login__demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.9rem;
+  padding: 0.8rem 1.1rem;
+  border: 1.5px dashed $primary;
+  border-radius: $radius-pill;
+  background-color: transparent;
+  color: $primary;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.12s ease;
+
+  &:hover {
+    background-color: $primary-soft;
+    border-color: $primary-dark;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.login__demo-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* En tema oscuro el azul rey pierde contraste sobre el fondo: se usa el acento */
+html.dark-theme .login__demo {
+  color: var(--ib-accent);
+  border-color: var(--ib-accent);
+
+  &:hover {
+    background-color: rgba(143, 162, 255, 0.16);
+    border-color: var(--ib-accent);
+  }
+}

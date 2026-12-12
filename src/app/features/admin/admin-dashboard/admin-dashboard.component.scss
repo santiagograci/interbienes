@@ -249,3 +249,74 @@
 .admin__empty .btn {
   margin-top: 0.75rem;
 }
+
+/* -------------------------------- Pestañas -------------------------------- */
+.admin__tabs {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+  padding: 0.3rem;
+  border-radius: $radius-pill;
+  background-color: var(--ib-surface-muted);
+}
+
+.admin__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.15rem;
+  border: 0;
+  border-radius: $radius-pill;
+  background-color: transparent;
+  color: var(--ib-text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+
+  &:hover {
+    color: var(--ib-accent);
+  }
+
+  &--active,
+  &--active:hover {
+    background-color: $primary;
+    color: $white;
+    box-shadow: $shadow-primary;
+  }
+}
+
+.admin__tab-count {
+  padding: 0.1rem 0.45rem;
+  border-radius: $radius-pill;
+  background-color: var(--ib-surface);
+  color: var(--ib-text);
+  font-size: 0.6875rem;
+  font-weight: 700;
+
+  .admin__tab--active & {
+    background-color: rgba($white, 0.22);
+    color: $white;
+  }
+}
+
+/* Los paneles quedan montados y se ocultan con [hidden] para no perder estado */
+.admin__panel[hidden],
+app-facturacion[hidden] {
+  display: none;
+}
+
+.admin__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.admin__section-title {
+  font-size: 1.0625rem;
+}

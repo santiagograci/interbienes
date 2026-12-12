@@ -3,111 +3,144 @@
     <header class="admin__head">
       <div>
         <span class="eyebrow">Panel de administración</span>
-        <h1 class="admin__title">Gestión de inmuebles</h1>
+        <h1 class="admin__title">Gestión del portal</h1>
         <p class="admin__lead">
-          Crea, edita o retira inmuebles. Los cambios se reflejan al instante en la portada, en
-          Comprar y en Arrendar.
+          Administra el inventario de inmuebles y emite facturas electrónicas de prueba. Los cambios
+          se reflejan al instante en la portada, en Comprar y en Arrendar.
         </p>
       </div>
 
       <div class="admin__actions">
-        <a class="btn btn--primary" [routerLink]="['/admin/nuevo']">Nuevo inmueble</a>
         <button class="btn admin__ghost" type="button" (click)="resetDemo()">Restaurar demo</button>
         <button class="btn admin__ghost" type="button" (click)="logout()">Salir</button>
       </div>
     </header>
 
-    <ul class="admin__stats">
-      <li class="admin__stat">
-        <span class="admin__stat-value">{{ stats().total }}</span>
-        <span class="admin__stat-label">Inmuebles</span>
-      </li>
-      <li class="admin__stat">
-        <span class="admin__stat-value">{{ stats().published }}</span>
-        <span class="admin__stat-label">Publicados</span>
-      </li>
-      <li class="admin__stat">
-        <span class="admin__stat-value">{{ stats().drafts }}</span>
-        <span class="admin__stat-label">Borradores</span>
-      </li>
-      <li class="admin__stat">
-        <span class="admin__stat-value">{{ stats().featured }}</span>
-        <span class="admin__stat-label">Destacados</span>
-      </li>
-    </ul>
+    <div class="admin__tabs" role="tablist" aria-label="Secciones del panel">
+      <button
+        class="admin__tab"
+        type="button"
+        role="tab"
+        [class.admin__tab--active]="tab() === 'inmuebles'"
+        [attr.aria-selected]="tab() === 'inmuebles'"
+        (click)="tab.set('inmuebles')"
+      >
+        Inmuebles
+        <span class="admin__tab-count">{{ stats().total }}</span>
+      </button>
 
-    @if (rows().length > 0) {
-      <div class="admin__table-wrap">
-        <table class="admin__table">
-          <thead>
-            <tr>
-              <th scope="col">Código</th>
-              <th scope="col">Inmueble</th>
-              <th scope="col">Tipo</th>
-              <th scope="col">Operación</th>
-              <th scope="col">Precio</th>
-              <th scope="col">Estado</th>
-              <th scope="col" class="admin__cell-actions">Acciones</th>
-            </tr>
-          </thead>
+      <button
+        class="admin__tab"
+        type="button"
+        role="tab"
+        [class.admin__tab--active]="tab() === 'facturacion'"
+        [attr.aria-selected]="tab() === 'facturacion'"
+        (click)="tab.set('facturacion')"
+      >
+        Facturación
+      </button>
+    </div>
 
-          <tbody>
-            @for (property of rows(); track property.id) {
+    <div class="admin__panel" [hidden]="tab() !== 'inmuebles'">
+      <ul class="admin__stats">
+        <li class="admin__stat">
+          <span class="admin__stat-value">{{ stats().total }}</span>
+          <span class="admin__stat-label">Inmuebles</span>
+        </li>
+        <li class="admin__stat">
+          <span class="admin__stat-value">{{ stats().published }}</span>
+          <span class="admin__stat-label">Publicados</span>
+        </li>
+        <li class="admin__stat">
+          <span class="admin__stat-value">{{ stats().drafts }}</span>
+          <span class="admin__stat-label">Borradores</span>
+        </li>
+        <li class="admin__stat">
+          <span class="admin__stat-value">{{ stats().featured }}</span>
+          <span class="admin__stat-label">Destacados</span>
+        </li>
+      </ul>
+
+      <div class="admin__toolbar">
+        <h2 class="admin__section-title">Inventario</h2>
+        <a class="btn btn--primary" [routerLink]="['/admin/nuevo']">Nuevo inmueble</a>
+      </div>
+
+      @if (rows().length > 0) {
+        <div class="admin__table-wrap">
+          <table class="admin__table">
+            <thead>
               <tr>
-                <td class="admin__code">{{ property.code }}</td>
+                <th scope="col">Código</th>
+                <th scope="col">Inmueble</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Operación</th>
+                <th scope="col">Precio</th>
+                <th scope="col">Estado</th>
+                <th scope="col" class="admin__cell-actions">Acciones</th>
+              </tr>
+            </thead>
 
-                <td>
-                  <a class="admin__link" [routerLink]="['/propiedad', property.id]">
-                    {{ property.title }}
-                  </a>
-                  <span class="admin__meta">{{ property.neighborhood }}, {{ property.city }}</span>
-                </td>
+            <tbody>
+              @for (property of rows(); track property.id) {
+                <tr>
+                  <td class="admin__code">{{ property.code }}</td>
 
-                <td>{{ property.type }}</td>
-                <td>{{ property.operation }}</td>
-                <td class="admin__price">{{ priceLabel(property) }}</td>
+                  <td>
+                    <a class="admin__link" [routerLink]="['/propiedad', property.id]">
+                      {{ property.title }}
+                    </a>
+                    <span class="admin__meta">{{ property.neighborhood }}, {{ property.city }}</span>
+                  </td>
 
-                <td>
-                  <span class="admin__badge" [class.admin__badge--draft]="!property.published">
-                    {{ property.published ? 'Publicado' : 'Borrador' }}
-                  </span>
-                </td>
+                  <td>{{ property.type }}</td>
+                  <td>{{ property.operation }}</td>
+                  <td class="admin__price">{{ priceLabel(property) }}</td>
 
-                <td class="admin__cell-actions">
-                  @if (pendingDelete() === property.id) {
-                    <span class="admin__confirm">
-                      ¿Eliminar?
+                  <td>
+                    <span class="admin__badge" [class.admin__badge--draft]="!property.published">
+                      {{ property.published ? 'Publicado' : 'Borrador' }}
+                    </span>
+                  </td>
+
+                  <td class="admin__cell-actions">
+                    @if (pendingDelete() === property.id) {
+                      <span class="admin__confirm">
+                        ¿Eliminar?
+                        <button
+                          class="admin__mini admin__mini--danger"
+                          type="button"
+                          (click)="confirmDelete(property.id)"
+                        >
+                          Sí
+                        </button>
+                        <button class="admin__mini" type="button" (click)="cancelDelete()">No</button>
+                      </span>
+                    } @else {
+                      <a class="admin__mini" [routerLink]="['/admin/editar', property.id]">Editar</a>
                       <button
                         class="admin__mini admin__mini--danger"
                         type="button"
-                        (click)="confirmDelete(property.id)"
+                        (click)="askDelete(property.id)"
                       >
-                        Sí
+                        Eliminar
                       </button>
-                      <button class="admin__mini" type="button" (click)="cancelDelete()">No</button>
-                    </span>
-                  } @else {
-                    <a class="admin__mini" [routerLink]="['/admin/editar', property.id]">Editar</a>
-                    <button
-                      class="admin__mini admin__mini--danger"
-                      type="button"
-                      (click)="askDelete(property.id)"
-                    >
-                      Eliminar
-                    </button>
-                  }
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
-    } @else {
-      <div class="admin__empty">
-        <h2 class="admin__empty-title">Sin inmuebles en el inventario</h2>
-        <p class="admin__empty-text">Crea el primero o restaura los datos de demostración.</p>
-        <a class="btn btn--primary" [routerLink]="['/admin/nuevo']">Nuevo inmueble</a>
-      </div>
-    }
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <div class="admin__empty">
+          <h2 class="admin__empty-title">Sin inmuebles en el inventario</h2>
+          <p class="admin__empty-text">Crea el primero o restaura los datos de demostración.</p>
+          <a class="btn btn--primary" [routerLink]="['/admin/nuevo']">Nuevo inmueble</a>
+        </div>
+      }
+    </div>
+
+    <app-facturacion [hidden]="tab() !== 'facturacion'" />
   </div>
 </section>

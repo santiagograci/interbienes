@@ -38,7 +38,14 @@
       <button class="btn btn--primary login__submit" type="submit">Ingresar</button>
     </form>
 
-    <p class="login__hint">Demo: usuario <strong>admin</strong> · contraseña <strong>1234</strong></p>
+    <button class="login__demo" type="button" (click)="onDemo()">
+      <span class="login__demo-icon" aria-hidden="true">🚀</span>
+      Entrar en Modo Demo (Acceso Rápido)
+    </button>
+
+    <p class="login__hint">
+      Demo: usuario <strong>{{ demoUser }}</strong> · contraseña <strong>{{ demoPass }}</strong>
+    </p>
 
     <a class="login__back" [routerLink]="['/']">Volver al sitio público</a>
   </div>
