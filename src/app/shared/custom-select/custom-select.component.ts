@@ -34,7 +34,7 @@ export class CustomSelectComponent {
   /** Opción que actúa como "todos" y se muestra cuando no hay valor. */
   @Input() placeholder = '';
 
-  @Input() ariaLabel = 'Seleccionar opción';
+  @Input() ariaLabel = 'Escoge una opción';
 
   readonly selectionChange = output<string>();
 

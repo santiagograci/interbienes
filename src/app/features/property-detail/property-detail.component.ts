@@ -2,8 +2,9 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { whatsappLink } from '../../core/data/contact';
-import { galleryFor, MOCK_PROPERTIES } from '../../core/data/mock-properties';
+import { galleryFor } from '../../core/data/mock-properties';
 import { Property } from '../../core/models/property.model';
+import { PropertyService } from '../../core/services/property.service';
 
 /** Ficha completa de un inmueble: galería, datos, descripción y CTA de visita. */
 @Component({
@@ -16,9 +17,10 @@ import { Property } from '../../core/models/property.model';
 })
 export class PropertyDetailComponent {
   private readonly route = inject(ActivatedRoute);
+  private readonly properties = inject(PropertyService);
 
-  readonly property: Property | undefined = MOCK_PROPERTIES.find(
-    (item) => item.id === Number(this.route.snapshot.paramMap.get('id')),
+  readonly property: Property | undefined = this.properties.byId(
+    Number(this.route.snapshot.paramMap.get('id')),
   );
 
   readonly gallery: readonly string[] = this.property ? galleryFor(this.property.id) : [];
@@ -53,6 +55,10 @@ export class PropertyDetailComponent {
 
     if (!property) {
       return '';
+    }
+
+    if (property.description) {
+      return property.description;
     }
 
     const rooms = property.bedrooms > 0 ? `, ${property.bedrooms} habitaciones` : '';

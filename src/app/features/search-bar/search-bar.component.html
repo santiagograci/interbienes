@@ -19,10 +19,10 @@
 
   <form class="search__form" (submit)="onSubmit($event)" novalidate>
     <div class="search__field">
-      <span class="search__label">Municipio / Barrio</span>
+      <span class="search__label">¿Dónde quieres vivir?</span>
       <app-custom-select
-        ariaLabel="Municipio o barrio"
-        placeholder="Todas las zonas"
+        ariaLabel="¿Dónde quieres vivir?"
+        placeholder="Escoge una zona"
         [options]="locationOptions"
         [selectedValue]="location()"
         (selectionChange)="onLocationSelect($event)"
@@ -33,7 +33,7 @@
       <span class="search__label">Tipo de inmueble</span>
       <app-custom-select
         ariaLabel="Tipo de inmueble"
-        placeholder="Todos los tipos"
+        placeholder="Escoge un tipo"
         [options]="typeOptions"
         [selectedValue]="type()"
         (selectionChange)="onTypeSelect($event)"

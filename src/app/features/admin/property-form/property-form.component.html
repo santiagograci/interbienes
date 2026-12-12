@@ -1,0 +1,179 @@
+<section class="admin-form">
+  <div class="container">
+    <a class="admin-form__back" [routerLink]="['/admin']">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M19 12H5M12 19l-7-7 7-7"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      Volver al panel
+    </a>
+
+    <header class="admin-form__head">
+      <span class="eyebrow">Administración</span>
+      <h1 class="admin-form__title">{{ heading }}</h1>
+      <p class="admin-form__lead">
+        Los cambios se publican de inmediato en la portada, en Comprar y en Arrendar.
+      </p>
+    </header>
+
+    <form class="admin-form__body" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="admin-form__card">
+        <h2 class="admin-form__section">Información principal</h2>
+
+        <div class="form-grid">
+          <div class="form-field form-field--full">
+            <label class="form-label" for="pf-title">Título</label>
+            <input
+              class="form-control"
+              id="pf-title"
+              type="text"
+              formControlName="title"
+              placeholder="Apartamento con balcón en Laureles"
+            />
+            @if (form.controls.title.invalid && form.controls.title.touched) {
+              <p class="form-error">Escribe un título de al menos 6 caracteres.</p>
+            }
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="pf-code">Código</label>
+            <input class="form-control" id="pf-code" type="text" formControlName="code" placeholder="INT-051" />
+            @if (form.controls.code.invalid && form.controls.code.touched) {
+              <p class="form-error">Usa el formato INT-000.</p>
+            }
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="pf-type">Tipo de inmueble</label>
+            <select class="form-control" id="pf-type" formControlName="type">
+              @for (type of types; track type) {
+                <option [value]="type">{{ type }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="pf-operation">Operación</label>
+            <select class="form-control" id="pf-operation" formControlName="operation">
+              @for (operation of operations; track operation) {
+                <option [value]="operation">{{ operation }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="pf-price">Precio (COP)</label>
+            <input class="form-control" id="pf-price" type="number" formControlName="price" min="1" />
+            @if (form.controls.price.invalid && form.controls.price.touched) {
+              <p class="form-error">Ingresa un precio mayor a cero.</p>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-form__card">
+        <h2 class="admin-form__section">Ubicación y detalles</h2>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label" for="pf-city">Ciudad</label>
+            <select class="form-control" id="pf-city" formControlName="city">
+              @for (city of cities; track city) {
+                <option [value]="city">{{ city }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="pf-neighborhood">Barrio o zona</label>
+            <input class="form-control" id="pf-neighborhood" type="text" formControlName="neighborhood" placeholder="Laureles" />
+            @if (form.controls.neighborhood.invalid && form.controls.neighborhood.touched) {
+              <p class="form-error">Indica el barrio.</p>
+            }
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="pf-bedrooms">Número de habitaciones</label>
+            <input class="form-control" id="pf-bedrooms" type="number" formControlName="bedrooms" min="0" />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="pf-bathrooms">Baños</label>
+            <input class="form-control" id="pf-bathrooms" type="number" formControlName="bathrooms" min="0" />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="pf-parking">Parqueaderos</label>
+            <input class="form-control" id="pf-parking" type="number" formControlName="parking" min="0" />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="pf-area">Área (m²)</label>
+            <input class="form-control" id="pf-area" type="number" formControlName="area" min="1" />
+            @if (form.controls.area.invalid && form.controls.area.touched) {
+              <p class="form-error">El área debe ser mayor a cero.</p>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-form__card">
+        <h2 class="admin-form__section">Imagen y descripción</h2>
+
+        <div class="form-grid">
+          <div class="form-field form-field--full">
+            <label class="form-label" for="pf-image">URL de la imagen</label>
+            <input class="form-control" id="pf-image" type="url" formControlName="image" placeholder="https://picsum.photos/seed/int51/800/600" />
+            @if (form.controls.image.invalid && form.controls.image.touched) {
+              <p class="form-error">La imagen es obligatoria.</p>
+            }
+          </div>
+
+          @if (preview) {
+            <div class="form-field form-field--full">
+              <span class="form-label">Vista previa</span>
+              <img class="admin-form__preview" [src]="preview" alt="Vista previa del inmueble" width="320" height="200" />
+            </div>
+          }
+
+          <div class="form-field form-field--full">
+            <label class="form-label" for="pf-description">Descripción</label>
+            <textarea
+              class="form-control form-control--textarea"
+              id="pf-description"
+              rows="5"
+              formControlName="description"
+              placeholder="Describe el inmueble, su ubicación y sus acabados."
+            ></textarea>
+            @if (form.controls.description.invalid && form.controls.description.touched) {
+              <p class="form-error">La descripción debe tener al menos 20 caracteres.</p>
+            }
+          </div>
+
+          <label class="admin-form__switch form-field--full">
+            <input type="checkbox" formControlName="published" />
+            <span>Publicado en el sitio</span>
+          </label>
+
+          <label class="admin-form__switch form-field--full">
+            <input type="checkbox" formControlName="isFeatured" />
+            <span>Destacar en la portada</span>
+          </label>
+        </div>
+      </div>
+
+      <footer class="admin-form__actions">
+        <button class="btn admin-form__ghost" type="button" (click)="cancel()">Cancelar</button>
+        <button class="btn btn--primary" type="submit">
+          {{ isEdit ? 'Guardar cambios' : 'Crear inmueble' }}
+        </button>
+      </footer>
+    </form>
+  </div>
+</section>

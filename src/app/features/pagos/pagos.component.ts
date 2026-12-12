@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
+
+import { PageLoaderComponent } from '../../shared/page-loader/page-loader.component';
 
 type ShareId = 'facebook' | 'twitter' | 'linkedin';
 
@@ -15,12 +17,12 @@ interface ShareLink {
 @Component({
   selector: 'app-pagos',
   standalone: true,
-  imports: [],
+  imports: [PageLoaderComponent],
   templateUrl: './pagos.component.html',
   styleUrl: './pagos.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PagosComponent {
+export class PagosComponent implements OnInit {
   /** Portal de pagos de Palomma para Interbienes. */
   readonly payUrl = 'https://pagos.palomma.com/interbienes/auth/login';
   readonly portalUrl = 'https://pagos.palomma.com/interbienes/auth/login';
@@ -30,6 +32,7 @@ export class PagosComponent {
 
   readonly logoFailed = signal(false);
   readonly copied = signal(false);
+  readonly loading = signal(true);
 
   /** URL que se comparte (la página actual). */
   private readonly shareTarget = encodeURIComponent(window.location.href);
@@ -54,6 +57,10 @@ export class PagosComponent {
       href: `https://www.linkedin.com/sharing/share-offsite/?url=${this.shareTarget}`,
     },
   ];
+
+  ngOnInit(): void {
+    window.setTimeout(() => this.loading.set(false), 1500);
+  }
 
   /** Copia el enlace al portapapeles; si el navegador no lo permite, abre el correo. */
   async copyLink(): Promise<void> {

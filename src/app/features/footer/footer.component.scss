@@ -176,3 +176,16 @@
     color: $white;
   }
 }
+
+/* Enlace discreto al CMS */
+.footer__admin-link {
+  color: rgba($white, 0.42);
+  text-decoration: none;
+  transition: color 0.16s ease;
+
+  &:hover {
+    color: $white;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}

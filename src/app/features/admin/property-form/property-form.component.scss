@@ -1,0 +1,120 @@
+@use '../../../../styles/tokens' as *;
+
+:host {
+  display: block;
+}
+
+.admin-form {
+  padding-block: clamp(1.75rem, 3vw, 2.5rem) clamp(3rem, 6vw, 5rem);
+  background-color: var(--ib-bg);
+}
+
+.admin-form__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem 0.45rem 0.6rem;
+  border: 1px solid var(--ib-border);
+  border-radius: $radius-pill;
+  background-color: var(--ib-surface);
+  color: var(--ib-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    border-color: $primary;
+    color: var(--ib-accent);
+  }
+}
+
+.admin-form__head {
+  margin-block: 1.25rem 1.5rem;
+}
+
+.admin-form__title {
+  margin-top: 0.6rem;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+}
+
+.admin-form__lead {
+  margin-top: 0.5rem;
+  max-width: 60ch;
+  font-size: 0.9375rem;
+  color: var(--ib-text-muted);
+}
+
+.admin-form__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.admin-form__card {
+  padding: clamp(1.15rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--ib-border);
+  border-radius: $radius-lg;
+  background-color: var(--ib-surface);
+}
+
+.admin-form__section {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--ib-text);
+}
+
+.admin-form__preview {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border: 1px solid var(--ib-border);
+  border-radius: $radius-md;
+  object-fit: cover;
+}
+
+.admin-form__switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ib-text);
+  cursor: pointer;
+
+  input {
+    width: 18px;
+    height: 18px;
+    accent-color: $primary;
+    cursor: pointer;
+  }
+}
+
+.admin-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding-top: 0.5rem;
+}
+
+.admin-form__ghost {
+  padding: 0.8rem 1.3rem;
+  border: 1px solid var(--ib-border);
+  background-color: var(--ib-surface);
+  color: var(--ib-text);
+  font-size: 0.875rem;
+
+  &:hover {
+    border-color: $primary;
+    color: var(--ib-accent);
+  }
+}

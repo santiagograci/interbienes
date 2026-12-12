@@ -12,10 +12,10 @@ import {
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
-import { MOCK_PROPERTIES } from '../../core/data/mock-properties';
 import { findPriceRange } from '../../core/data/price-ranges';
 import { Operation, Property, PropertyType } from '../../core/models/property.model';
 import { OperationTab, SearchCriteria } from '../../core/models/search-criteria.model';
+import { PropertyService } from '../../core/services/property.service';
 import { PageHeaderComponent } from '../../shared/page-header/page-header.component';
 import { PropertyCardComponent } from '../property-card/property-card.component';
 import { SearchBarComponent } from '../search-bar/search-bar.component';
@@ -40,6 +40,7 @@ const LOADING_MS = 500;
 })
 export class ListingPageComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
+  private readonly properties = inject(PropertyService);
   private readonly resultsRef = viewChild<ElementRef<HTMLElement>>('results');
 
   @Input({ required: true }) operation!: Operation;
@@ -49,8 +50,10 @@ export class ListingPageComponent implements OnInit, OnDestroy {
 
   readonly pageSize = PAGE_SIZE;
 
-  /** Inventario completo de la operación (sin filtros del buscador). */
-  readonly inventory = signal<readonly Property[]>([]);
+  /** Inventario de la operación, siempre sincronizado con el servicio. */
+  readonly inventory = computed<readonly Property[]>(() =>
+    this.properties.byOperation(this.operation),
+  );
 
   /** Filtros vigentes; `null` significa "sin filtrar". */
   readonly criteria = signal<SearchCriteria | null>(null);
@@ -144,8 +147,6 @@ export class ListingPageComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.inventory.set(MOCK_PROPERTIES.filter((property) => property.operation === this.operation));
-
     const params = this.route.snapshot.queryParamMap;
     this.initialLocation = params.get('municipio') ?? '';
     this.initialType = (params.get('tipo') ?? '') as PropertyType | '';

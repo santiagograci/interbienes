@@ -25,6 +25,9 @@ npm run build   # build de producción en dist/interbienes-demo
 | `/arrendar`  | `ArrendarComponent`  | Listado de inmuebles en arriendo                              |
 | `/comercial` | `ComercialComponent` | Oficinas y locales (5 inmuebles)                              |
 | `/propiedad/:id` | `PropertyDetailComponent` | Ficha con galería, mapa y CTA de visita           |
+| `/admin`     | `AdminDashboardComponent` | Tabla CRUD del inventario (requiere sesión)                |
+| `/admin/login` | `AdminLoginComponent` | Login simulado: admin / 1234                                 |
+| `/admin/nuevo` · `/admin/editar/:id` | `PropertyFormComponent` | Alta y edición de inmuebles          |
 | `/consignar` | `ConsignarComponent` | Formulario reactivo para dueños                               |
 | `/nosotros`  | `NosotrosComponent`  | Historia, hitos y valores institucionales                     |
 | `/pagos`     | `PagosComponent`     | Pagos Online con la pasarela Palomma y Zona Clientes          |
@@ -104,9 +107,11 @@ src/
     ├── app.routes.ts                # mapa de rutas (lazy en las vistas internas)
     ├── app.component.*              # header + router-outlet + footer + chat
     ├── core/
-    │   ├── data/mock-properties.ts  # 8 inmuebles (4 venta / 4 arriendo)
+    │   ├── data/mock-properties.ts  # 50 inmuebles (20 venta / 25 arriendo / 5 comercial)
     │   ├── data/price-ranges.ts     # rangos de precio por operación
-    │   └── models/                  # Property, SearchCriteria y PriceRange
+    │   ├── models/                  # Property, SearchCriteria y PriceRange
+    │   ├── services/                # PropertyService (signals + localStorage) y AuthService
+    │   └── guards/admin.guard.ts    # protege /admin
     ├── shared/
     │   ├── logo/                    # logo oficial (PNG) + respaldo tipográfico
     │   ├── page-header/             # cabecera común de páginas internas
@@ -120,6 +125,24 @@ src/
         ├── property-detail/ · chatbot/
         ├── property-card/ · property-grid/ · cta-banner/
 ```
+
+## Panel de administración
+
+`/admin` está protegido por `adminGuard`; sin sesión redirige a `/admin/login`
+(usuario **admin**, contraseña **1234**). El dashboard lista los 50 inmuebles con
+sus totales y permite crear, editar, publicar/despublicar y eliminar.
+
+Todo pasa por `PropertyService`, que guarda el inventario en un `signal` y lo
+persiste en `localStorage` (`interbienes-properties-v1`). Por eso un cambio en el
+panel se refleja de inmediato en la portada, en `/comprar`, en `/arrendar` y en el
+chat. El botón "Restaurar demo" vuelve a los 50 inmuebles originales.
+
+## Pantallas de carga
+
+`app-page-loader` recibe `type` (`logo`, `arrendar`, `comprar`, `pagos`) y muestra
+una animación propia: el logo con fade + pulse, una puerta que se abre, una casa que
+se dibuja trazo a trazo y una tarjeta de pago que flota con su check. Cada vista
+correspondiente muestra el loader durante 1,5 s al entrar.
 
 ## Catálogo y paginación
 

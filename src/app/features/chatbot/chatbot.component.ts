@@ -11,8 +11,8 @@ import {
 import { RouterLink } from '@angular/router';
 
 import { whatsappLink } from '../../core/data/contact';
-import { MOCK_PROPERTIES } from '../../core/data/mock-properties';
 import { Operation, Property } from '../../core/models/property.model';
+import { PropertyService } from '../../core/services/property.service';
 
 interface ChatMessage {
   readonly id: number;
@@ -35,6 +35,7 @@ const OPERATIONS = ['Comprar', 'Arrendar'] as const;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChatbotComponent implements OnDestroy {
+  private readonly properties = inject(PropertyService);
   private readonly scroller = viewChild<ElementRef<HTMLDivElement>>('scroller');
 
   private nextId = 1;
@@ -145,12 +146,14 @@ export class ChatbotComponent implements OnDestroy {
 
   private resolve(): void {
     const wanted: Operation = this.operation() === 'Arrendar' ? 'Arriendo' : 'Venta';
-    const matches = MOCK_PROPERTIES.filter(
-      (property) =>
-        property.type === this.type() &&
-        property.operation === wanted &&
-        (property.city === this.zone() || property.neighborhood === this.zone()),
-    );
+    const matches = this.properties
+      .published()
+      .filter(
+        (property) =>
+          property.type === this.type() &&
+          property.operation === wanted &&
+          (property.city === this.zone() || property.neighborhood === this.zone()),
+      );
 
     if (matches.length === 0) {
       this.bot(

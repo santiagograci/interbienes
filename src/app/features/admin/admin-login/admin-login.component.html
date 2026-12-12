@@ -1,0 +1,45 @@
+<section class="login">
+  <div class="login__card">
+    <span class="login__logo">
+      <app-logo />
+    </span>
+
+    <h1 class="login__title">Acceso administrativo</h1>
+    <p class="login__lead">Panel de gestión del portafolio de Interbienes.</p>
+
+    <form class="login__form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-field">
+        <label class="form-label" for="lg-usuario">Usuario</label>
+        <input
+          class="form-control"
+          id="lg-usuario"
+          type="text"
+          formControlName="usuario"
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="lg-clave">Contraseña</label>
+        <input
+          class="form-control"
+          id="lg-clave"
+          type="password"
+          formControlName="clave"
+          autocomplete="current-password"
+          placeholder="••••"
+        />
+      </div>
+
+      @if (error()) {
+        <p class="login__error" role="alert">Usuario o contraseña incorrectos.</p>
+      }
+
+      <button class="btn btn--primary login__submit" type="submit">Ingresar</button>
+    </form>
+
+    <p class="login__hint">Demo: usuario <strong>admin</strong> · contraseña <strong>1234</strong></p>
+
+    <a class="login__back" [routerLink]="['/']">Volver al sitio público</a>
+  </div>
+</section>

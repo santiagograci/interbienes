@@ -1,6 +1,10 @@
-<app-listing-page
-  operation="Arriendo"
-  eyebrow="En arriendo"
-  title="Inmuebles en arriendo"
-  lead="Casas, apartamentos y apartaestudios con estudio de arrendatario incluido y contratos revisados por nuestro equipo legal en todo el Valle de Aburrá."
-/>
+@if (loading()) {
+  <app-page-loader type="arrendar" />
+} @else {
+  <app-listing-page
+    operation="Arriendo"
+    eyebrow="En arriendo"
+    title="Inmuebles en arriendo"
+    lead="Casas, apartamentos y apartaestudios con estudio de arrendatario incluido y contratos revisados por nuestro equipo legal en todo el Valle de Aburrá."
+  />
+}

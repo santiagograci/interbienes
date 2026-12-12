@@ -5,7 +5,7 @@ export type PropertyType = 'Apartamento' | 'Casa' | 'Apartaestudio' | 'Oficina' 
 /** Municipios y zonas donde hay inventario. */
 export type City = 'Envigado' | 'Sabaneta' | 'Itagüí' | 'Bello' | 'Medellín' | 'Llanogrande';
 
-/** Inmueble del inventario de la demo. */
+/** Inmueble del inventario, editable desde el panel de administración. */
 export interface Property {
   readonly id: number;
   /** Código comercial que se muestra en la tarjeta (INT-001 … INT-050). */
@@ -24,6 +24,9 @@ export interface Property {
   readonly area: number;
   readonly image: string;
   readonly imageAlt: string;
+  readonly description?: string;
+  /** Si es false, el inmueble no aparece en el sitio público. */
+  readonly published: boolean;
   readonly isNew?: boolean;
   /** Solo los destacados se muestran en la portada. */
   readonly isFeatured?: boolean;

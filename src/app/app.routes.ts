@@ -1,10 +1,12 @@
 import { Routes } from '@angular/router';
 
+import { adminGuard } from './core/guards/admin.guard';
 import { HomeComponent } from './features/home/home.component';
 
 /**
  * Mapa de navegación del portal.
  * La home se carga de forma eager (es la entrada) y el resto con lazy loading.
+ * Las rutas de /admin pasan por adminGuard (login simulado).
  */
 export const routes: Routes = [
   {
@@ -60,6 +62,42 @@ export const routes: Routes = [
     path: 'pagos',
     loadComponent: () => import('./features/pagos/pagos.component').then((m) => m.PagosComponent),
     title: 'Pagos en línea · Interbienes',
+  },
+  {
+    path: 'admin/login',
+    loadComponent: () =>
+      import('./features/admin/admin-login/admin-login.component').then(
+        (m) => m.AdminLoginComponent,
+      ),
+    title: 'Acceso administrativo · Interbienes',
+  },
+  {
+    path: 'admin',
+    pathMatch: 'full',
+    canActivate: [adminGuard],
+    loadComponent: () =>
+      import('./features/admin/admin-dashboard/admin-dashboard.component').then(
+        (m) => m.AdminDashboardComponent,
+      ),
+    title: 'Panel de administración · Interbienes',
+  },
+  {
+    path: 'admin/nuevo',
+    canActivate: [adminGuard],
+    loadComponent: () =>
+      import('./features/admin/property-form/property-form.component').then(
+        (m) => m.PropertyFormComponent,
+      ),
+    title: 'Nuevo inmueble · Interbienes',
+  },
+  {
+    path: 'admin/editar/:id',
+    canActivate: [adminGuard],
+    loadComponent: () =>
+      import('./features/admin/property-form/property-form.component').then(
+        (m) => m.PropertyFormComponent,
+      ),
+    title: 'Editar inmueble · Interbienes',
   },
   {
     path: '**',

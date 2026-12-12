@@ -1,0 +1,55 @@
+<div class="loader" role="status" aria-live="polite">
+  @switch (type) {
+    @case ('logo') {
+      <div class="loader__logo" aria-hidden="true">
+        <app-logo class="loader__logo-img" />
+      </div>
+    }
+
+    @case ('arrendar') {
+      <div class="door" aria-hidden="true">
+        <div class="door__frame">
+          <div class="door__panel">
+            <span class="door__handle"></span>
+          </div>
+        </div>
+      </div>
+    }
+
+    @case ('comprar') {
+      <svg class="house" viewBox="0 0 120 110" aria-hidden="true" focusable="false">
+        <path class="house__line" d="M18 100V52h84v48" />
+        <path class="house__line" d="M8 54 60 14l52 40" />
+        <path class="house__line" d="M52 100V74h16v26" />
+        <path class="house__line" d="M32 64h14v14H32z" />
+      </svg>
+    }
+
+    @default {
+      <div class="paycard" aria-hidden="true">
+        <span class="paycard__chip"></span>
+        <span class="paycard__line"></span>
+        <span class="paycard__line paycard__line--short"></span>
+
+        <span class="paycard__check">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path
+              d="m5 12.5 4.2 4.2L19 7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+      </div>
+    }
+  }
+
+  <p class="loader__text">{{ message }}</p>
+
+  <div class="loader__bar" aria-hidden="true">
+    <span class="loader__bar-fill"></span>
+  </div>
+</div>

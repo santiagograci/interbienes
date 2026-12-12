@@ -138,6 +138,11 @@ export const MOCK_PROPERTIES: readonly Property[] = SEEDS.map((seed, index) => {
     area: seed.area,
     image: imageSeed(id),
     imageAlt: `${seed.type} en ${seed.neighborhood}, ${seed.city}`,
+    description:
+      `${seed.type} en ${seed.neighborhood}, ${seed.city}, con ${seed.bathrooms} baños y ` +
+      `${seed.parking} parqueadero(s). Excelente ubicación, vías de acceso y transporte ` +
+      'cercano. Documentos revisados por nuestro equipo legal.',
+    published: true,
     isNew: index % 9 === 0,
     isFeatured: seed.featured === true,
   };

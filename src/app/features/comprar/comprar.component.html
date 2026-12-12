@@ -1,6 +1,10 @@
-<app-listing-page
-  operation="Venta"
-  eyebrow="En venta"
-  title="Inmuebles en venta"
-  lead="Casas y apartamentos listos para escriturar en Envigado, El Poblado, Laureles, Sabaneta, Itagüí, Bello y Llanogrande. Cada inmueble pasa por revisión de documentos y avalúo."
-/>
+@if (loading()) {
+  <app-page-loader type="comprar" />
+} @else {
+  <app-listing-page
+    operation="Venta"
+    eyebrow="En venta"
+    title="Inmuebles en venta"
+    lead="Casas y apartamentos listos para escriturar en Envigado, El Poblado, Laureles, Sabaneta, Itagüí, Bello y Llanogrande. Cada inmueble pasa por revisión de documentos y avalúo."
+  />
+}
