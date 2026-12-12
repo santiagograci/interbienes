@@ -5,8 +5,8 @@ const STORAGE_KEY = 'interbienes-admin-session';
 /** Login simulado del panel de administración (admin / 1234). */
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private static readonly USER = 'admin';
-  private static readonly PASS = '1234';
+private static readonly USER = 'admin@interbienes.com.co'; // O solo 'interbienes'
+private static readonly PASS = 'Interbienes2026*'; // Una clave difícil de adivinar
 
   private readonly session = signal<boolean>(this.read());
 
